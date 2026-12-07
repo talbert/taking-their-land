@@ -1,36 +1,39 @@
 {
   "schema": "mascarene_public_selected_bibliography_summary_v1",
   "counts": {
-    "works": 1483,
-    "occurrences": 6220,
-    "access_urls": 1515,
-    "public_cases": 540,
-    "playback_stops": 552,
-    "public_case_occurrences": 1334,
-    "case_linked_occurrence_records_including_prospective_scopes": 1335,
-    "native_public_case_source_links": 1334,
-    "source_registry_entries": 1378,
-    "new_occurrences": 6,
-    "old_occurrences_preserved": 6214,
-    "new_works": 4
+    "works": 1996,
+    "occurrences": 6890,
+    "access_urls": 2137,
+    "public_cases": 586,
+    "playback_stops": 600,
+    "public_case_occurrences": 1972,
+    "case_linked_occurrence_records_including_prospective_scopes": 2005,
+    "native_public_case_source_links": 1928,
+    "source_registry_entries": 1984,
+    "new_occurrences": 4,
+    "old_occurrences_preserved": 6886,
+    "new_works": 3,
+    "current_flight_note_citations": 73,
+    "incoming_flight_note_occurrences": 7
   },
   "metadata_status_summary": {
     "schema": "bibliography_exact_metadata_status_counts_v1",
     "source": "bibliography/current/typed_metadata.json",
-    "source_sha256": "bec66a0446637f739d58d002176327e785395709b4707af3220e2ce892173d04",
+    "source_sha256": "f59aeef47a054fe845e36108d30f8ac359071a6b6964d5a5769ffe304860887a",
     "record_unit": "one typed work/access record; not an occurrence, passage or person",
-    "records": 1483,
+    "records": 1996,
     "metadata_status_counts": {
-      "accepted_source_identity_locus_separate": 15,
-      "accepted_source_identity_no_publication_date": 1,
-      "container_identity_reconciled_chapter_link_corrected": 1,
+      "metadata_identity_reconciled_locus_separate": 1797,
+      "accepted_source_identity_no_publication_date": 9,
+      "accepted_source_identity_locus_separate": 53,
+      "deposited_metadata_identity_screened": 98,
       "corrected_identifier_verified": 3,
-      "deposited_metadata_identity_screened": 114,
-      "metadata_identity_reconciled_locus_separate": 964,
+      "prior_pilot_review_preserved": 26,
+      "container_identity_reconciled_chapter_link_corrected": 1,
+      "source_identity_reconciled_identifier_unresolved": 1,
+      "secondary_inventory_unresolved": 2,
       "primary_identity_verified_from_frozen_source": 3,
-      "prior_pilot_review_preserved": 29,
-      "secondary_inventory_unresolved": 352,
-      "source_identity_reconciled_identifier_unresolved": 1
+      "prepared_source_identity_locus_bound": 3
     },
     "status_semantics": {
       "metadata_identity_reconciled_locus_separate": "Work identity is reconciled. Passage location remains a separate question; this status does not certify every metadata field.",
@@ -42,7 +45,9 @@
       "primary_identity_verified_from_frozen_source": "Identity was verified from the frozen primary source. Other metadata fields and passage claims retain their recorded limits.",
       "container_identity_reconciled_chapter_link_corrected": "Container identity is reconciled and the chapter link corrected. This does not certify all fields or passages.",
       "source_identity_reconciled_identifier_unresolved": "Source identity is reconciled; its identifier remains unresolved.",
-      "accepted_source_identity_no_publication_date": "Source identity was accepted. Its publication date remains unknown; passage limits and other metadata fields remain separate."
+      "accepted_source_identity_no_publication_date": "Source identity was accepted. Its publication date remains unknown; passage limits and other metadata fields remain separate.",
+      "accepted_reference_url_metadata_unresolved": "The reference URL and its use are accepted. Exact publication title, date and byline remain unresolved. This is not a new historical witness.",
+      "prepared_source_identity_locus_bound": "Identity and locator are bound for this private flight-note proposal."
     },
     "completion_limit": "Identity review, passage location, source access and preferred-field completion are separate. No binary fully-reviewed or fully-unresolved total is inferred.",
     "binary_counters_removed": [
@@ -56,5 +61,206 @@
     "public_case_occurrences": "Occurrence records whose case_id/source_id pair appears in actual current native case source lists; includes now-realized prospective scope labels, not independent witnesses.",
     "case_linked_occurrence_records_including_prospective_scopes": "All records with case_id including one historical source link absent from actual current case source lists; not actual public uses.",
     "source_registry_entries": "Actual native source registry key count."
+  },
+  "predecessor_counts": {
+    "works": 1991,
+    "occurrences": 6884,
+    "access_urls": 2131,
+    "public_cases": 586,
+    "playback_stops": 600,
+    "public_case_occurrences": 1966,
+    "case_linked_occurrence_records_including_prospective_scopes": 1999,
+    "native_public_case_source_links": 1922,
+    "source_registry_entries": 1978,
+    "new_occurrences": 3,
+    "old_occurrences_preserved": 6881,
+    "new_works": 3,
+    "current_flight_note_citations": 73,
+    "incoming_flight_note_occurrences": 7
+  },
+  "status": "Private 586-case bibliography prepared for review",
+  "sacred_ridge_current_ingress": {
+    "new_works": 1,
+    "new_uses": 1,
+    "new_aliases": 1,
+    "new_independent_witnesses": 0,
+    "date_unknown": true,
+    "prior_dated_preparation_summary_fields_retained": true
+  },
+  "gandhara_current_ingress": {
+    "new_works": 1,
+    "new_uses": 1,
+    "new_aliases": 1,
+    "new_independent_witnesses": 0,
+    "date_unknown": true,
+    "prior_dated_preparation_summary_fields_retained": true
+  },
+  "sirkap_current_ingress": {
+    "new_works": 1,
+    "new_uses": 1,
+    "new_aliases": 1,
+    "new_independent_witnesses": 0,
+    "date_unknown": true,
+    "prior_dated_preparation_summary_fields_retained": true
+  },
+  "kasakudi_current_ingress": {
+    "new_works": 1,
+    "new_uses": 1,
+    "new_aliases": 1,
+    "new_independent_witnesses": 0,
+    "publication_date_unknown": true,
+    "catalog1895_imprint_unchecked": true,
+    "no_identity_repair_of_existing_records": true,
+    "prior_dated_summary_fields_retained": true
+  },
+  "udayendiram_no74_volume_scope_ingress": {
+    "new_works": 0,
+    "new_uses": 1,
+    "new_aliases": 1,
+    "new_independent_witnesses": 0,
+    "identity_gap_closed": 0,
+    "volume_scope_correction_not_new_metadata_verification": true,
+    "No73_passage_metadata_retained": true,
+    "No74_passage_metadata_distinct": true,
+    "Root_scope_decision": {
+      "path": "private-reference:922d36d1189bc2b35f70e6d146cc308fc1927e22d778b5b483446c9597906349",
+      "bytes": 4609,
+      "sha256": "def94b23316f817c2690154a81779b857bd7cfc3d0fdf92bb0ffc1a825d9b221"
+    }
+  },
+  "udayendiram_no74_district_case_use_ingress": {
+    "public_Main": {
+      "path": "private-reference:2b328a943db2e8f26373c41f256bdf770b00540e04970f71724f91a6e0aba065",
+      "bytes": 3880,
+      "sha256": "7e1c1ebf80b1f30539eaf952ecb1811228355fdc189ae29931941f09fc4d68f4"
+    },
+    "new_works": 0,
+    "new_aliases": 0,
+    "new_uses": 1,
+    "new_independent_witnesses": 0,
+    "identity_gap_closed": 0,
+    "document_identity_not_new_passage_verification": true
+  },
+  "cameroon_current_proposal_ingress": {
+    "new_works": 1,
+    "reused_GNS_work": "url:https://geonames.nga.mil/geonames/GNSHome/services.html",
+    "new_uses": 2,
+    "new_aliases": 2,
+    "new_independent_historical_witness_credit": 0,
+    "unresolved_before_after": [
+      317,
+      317
+    ],
+    "identity_fixes_before_after": [
+      40,
+      40
+    ],
+    "frozen_UNHCR_reference_unchanged": true,
+    "status": "PROPOSAL_PENDING_ONE_DIFFERENT_COMBINED_REVIEW_ROOT_PRIVATE_AND_APPLICATION",
+    "dated_prior_ingress_fields_preserved": true
+  },
+  "ahom_same_id_source_qualification_ingress": {
+    "new_works": 1,
+    "new_uses": 1,
+    "new_aliases": 1,
+    "case_count_change": 0,
+    "identity_gap_fixes": 0,
+    "unresolved_before_after": [
+      317,
+      317
+    ],
+    "identity_fixes_cumulative": [
+      40,
+      40
+    ],
+    "new_independent_historical_witness_credit": 0,
+    "qualification_only": true
+  },
+  "amnesty2010_catalogue_identity_ingress": {
+    "identity_Main": {
+      "path": "private-reference:b92e1d0c02ee995caab65edf2501cacd1b0b85ea937c2e26a9c0a6128952a0ee",
+      "bytes": 2589,
+      "sha256": "9ff86b1a61a3f9fc0e85069a72bda11dc92d5db6112b5f9eca347c460d4dcb27"
+    },
+    "accepted_record": {
+      "path": "private-reference:ed46df19dec7bc2df0e4819f255c3c7033935fed52ac33fd8d2e887522307b5c",
+      "bytes": 2429,
+      "sha256": "e23cef1a9ed7be23f688440a3ca3cba16561d6f1eabdc241971485cf4eb9581f"
+    },
+    "work_id": "title:amnesty international as if hell fell on me the human rights crisis in northwest pakistan 2010",
+    "new_works": 0,
+    "new_uses": 0,
+    "new_aliases": 0,
+    "identity_gap_fixes": 1,
+    "unresolved_before_after": [
+      317,
+      316
+    ],
+    "identity_fixes_cumulative": [
+      40,
+      41
+    ],
+    "catalogue_metadata_only": true,
+    "PDF_cover_body_passages_unread": true,
+    "new_historical_witness_credit": 0,
+    "accepted_record_review_wording_is_prior_proposal_snapshot": true,
+    "actual_adoption": false
+  },
+  "buryat_same_id_source_qualification_ingress": {
+    "new_works": 1,
+    "new_uses": 1,
+    "new_aliases": 1,
+    "case_count_change": 0,
+    "identity_gap_fixes": 0,
+    "unresolved_before_after": [
+      316,
+      316
+    ],
+    "identity_fixes_cumulative": [
+      41,
+      41
+    ],
+    "new_independent_historical_witness_credit": 0,
+    "qualification_only": true
+  },
+  "mayotte_current_proposal_ingress": {
+    "new_works": 1,
+    "new_uses": 1,
+    "new_aliases": 1,
+    "independent_witnesses_added_by_question": 0,
+    "unresolved_before_after": [
+      315,
+      315
+    ],
+    "identity_fixes_before_after": [
+      42,
+      42
+    ],
+    "old_UN_reference_unchanged_unread": true,
+    "actual_adoption": false,
+    "period_count_is_structural_only": true,
+    "map_playback_runtime_acceptance": false
+  },
+  "crow_sirkap_current_inventory_qualification": {
+    "current_native_registry": 1419,
+    "saved_alias_inventory": 1418,
+    "prior_saved_alias_inventory": 1415,
+    "R1_native_only_alias_retained": 1,
+    "new_works": 3,
+    "new_public_case_uses": 3,
+    "historical_new_and_old_batch_count_leaves_retained": true,
+    "inherited_wrapper_scope_and_status_are_dated_provenance": true,
+    "current_count_authority": "/counts"
+  },
+  "paired_citation_use_revision": {
+    "private_preview": true,
+    "added_occurrences": 12,
+    "added_work_records": 10
+  },
+  "king_memoir_identity": {
+    "canonical_work": "access:52a1884f4b7a99fdcc71",
+    "superseded_work_key": "access:ab12c854541dfa92b189",
+    "rebound_occurrence": "occ:8ae6989d9ebc691c238f",
+    "occurrence_ids_retained": 6681
   }
 }

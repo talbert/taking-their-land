@@ -1,8 +1,27 @@
 {
   "schema": "taking_their_land_incoming_flight_notes_v1",
   "scope": "An explanatory note about the named incoming cohort, separate from the statistical profile. It does not assign modern legal refugee status or a single motive to every newcomer.",
-  "coverage": "Notes for 22 current atlas cases. Coverage is incomplete. No note means that incoming flight has not been established in this note set, not that it played no role.",
+  "coverage": "Notes for 40 current atlas cases. Coverage is incomplete. No note means that incoming flight has not been established in this note set, not that it played no role.",
   "notes": {
+    "chittagong-hill-tracts": {
+      "heading": "Flight among incoming settlers",
+      "basis": "reported_prior_disaster_displacement",
+      "text": "Two Bengali settlers told Fariba Alamgir that river erosion had taken all their land. They hoped to farm again in the Hill Tracts. Government recruitment instructions offered land to families from the plains, including people who had lost land to rivers. Some of the land used for settlement already belonged to Indigenous communities. The share of settlers who had lost land to erosion is unknown.",
+      "sources": [
+        {
+          "source_id": "cht_alamgir_2017_settler_interviews",
+          "locator": "Settler interviews, pp. 143–145"
+        },
+        {
+          "source_id": "cht_memo_665c_1980",
+          "locator": "Resettlement instruction, p. 72"
+        },
+        {
+          "source_id": "cht_roy_2000_customary_rights",
+          "locator": "Hill Tracts land rights, p. 112"
+        }
+      ]
+    },
     "prospective-magna-graecia-siris-polieium-seizure": {
       "heading": "Flight in the settlement tradition",
       "basis": "disputed_literary_tradition",
@@ -68,6 +87,10 @@
       "text": "Thucydides’ account includes Syracusan political exiles among Himera’s founders, alongside settlers of Chalcidian descent. This note concerns that exiled group.",
       "sources": [
         {
+          "source_id": "thucydides_himera_6_5_1",
+          "locator": "Thucydides 6.5.1, fugitives from Syracuse"
+        },
+        {
           "source_id": "v5_greek_himera_davies_finglass",
           "locator": "Davies and Finglass, p. 7, citing Thucydides 6.5.1"
         }
@@ -98,11 +121,23 @@
     "mennonite-chaco": {
       "heading": "Flight or refuge",
       "basis": "documented_refugee_settlement",
-      "text": "Later Mennonite settlement waves included refugees from the Soviet Union, arriving in the Chaco in the 1930s and after the Second World War. Their displacement history concerns these later incoming groups.",
+      "text": "Fernheim's cooperative traces its colony to people who fled the Soviet Union and settled in the Chaco in 1930. Neuland's history describes refugees from Ukraine and Poland who spent time in camps in Germany before settling in the Chaco in 1947 and 1948. These two groups followed the earlier settlers who came from Canada to found Menno.",
       "sources": [
         {
           "source_id": "paraguay",
           "locator": "Canova, online-first p. 5 and notes 6–7"
+        },
+        {
+          "source_id": "chaco_fernheim_cooperative_history",
+          "locator": "Fernheim's account of its founding in 1930"
+        },
+        {
+          "source_id": "chaco_fernheim_transport_transcriptions",
+          "locator": "1930–31 transport sources and their limits, PDF pp. 1–5"
+        },
+        {
+          "source_id": "chaco_neuland_community_history",
+          "locator": "Neuland's account of wartime flight and settlement in 1947–48"
         }
       ]
     },
@@ -262,6 +297,281 @@
         {
           "source_id": "v7_moriori_teara_richards_chatham",
           "locator": "Te Ara, “From first settlement to 1860,” paragraphs on the 1835 Māori arrival"
+        }
+      ]
+    },
+    "ndebele-shona": {
+      "heading": "Flight before later settlement",
+      "basis": "reported_prior_war_flight",
+      "text": "Moffat reports that Mzilikazi escaped after fighting Shaka’s forces. Henry Fynn also recorded that people driven out by Shaka joined Mzilikazi’s following. Horn places the main group’s move across the Limpopo after attacks in 1837. The accounts describe different moves. How many of the later group had fled Shaka remains unknown.",
+      "sources": [
+        {
+          "source_id": "ndebele_flight_moffat1842",
+          "locator": "Printed pp. 544–545, scan pp. 577–578"
+        },
+        {
+          "source_id": "ndebele_flight_horn1998",
+          "locator": "Printed p. 67, prior check PDF p. 66"
+        },
+        {
+          "source_id": "ndebele_flight_fynn_bird1888",
+          "locator": "Fynn in Bird, printed p. 68, scan p. 96"
+        }
+      ]
+    },
+    "atlantic-new-france-acadian-settlement": {
+      "heading": "Acadian families who settled after flight",
+      "basis": "documented_refugee_settlement",
+      "text": "In 1752, a French surveyor recorded how two families settled after taking refuge. At Port Toulouse on Cape Breton, Nicolas Bériot and Ursulle Gotro grew a garden on land the commandant had granted them. On Île Saint-Jean, Pierre Bonnière and Magdelaine Forest had a garden on one plot and sowed wheat on another. Both families had settled before the British deportations began in 1755. The survey leaves open what drove each family to leave.",
+      "sources": [
+        {
+          "source_id": "laroque_1752_french_census",
+          "locator": "French census, pp. 15 and 130–131"
+        },
+        {
+          "source_id": "laroque_1752_saint_pierre_english",
+          "locator": "Saint-Pierre-du-Nord household entry in English"
+        },
+        {
+          "source_id": "laroque_1752_c4582_frame_50",
+          "locator": "Port Toulouse, Bériot and Gotro refuge entry"
+        },
+        {
+          "source_id": "laroque_1752_c4582_frame_51",
+          "locator": "Port Toulouse, Bériot and Gotro land grant and garden"
+        },
+        {
+          "source_id": "laroque_1752_c4582_frame_502",
+          "locator": "Saint-Pierre-du-Nord, Bonnière and Forest refuge entry"
+        },
+        {
+          "source_id": "laroque_1752_c4582_frame_503",
+          "locator": "Saint-Pierre-du-Nord, Bonnière and Forest garden and wheat plots"
+        }
+      ]
+    },
+    "new-zealand-ngati-toa-kapiti-cook-strait-conquests": {
+      "heading": "Why Ngāti Toa left Kāwhia",
+      "basis": "source_reported_warfare_pressure_and_sanctuary",
+      "text": "Ngāti Toa leaders decided to leave Kāwhia under threat of conquest. Te Rauparaha’s son Tamihana says his father already planned to take land farther south. A warning of an attack prompted the group to leave the next morning. They went first to Taranaki. Other groups joined the journey to Kāpiti.",
+      "sources": [
+        {
+          "source_id": "ngati_toa_deed_2012",
+          "locator": "Settlement deed, section 2.1"
+        },
+        {
+          "source_id": "ngati_toa_tamihana_migration",
+          "locator": "Tamihana’s account of the decision and departure"
+        },
+        {
+          "source_id": "ngati_toa_iwi_timeline",
+          "locator": "Ngāti Toa history, 1821 and 1822"
+        }
+      ]
+    },
+    "med-greek-western-emporia-massalia": {
+      "heading": "Flight from Phocaea in the Massalia tradition",
+      "basis": "disputed_literary_tradition",
+      "text": "Pottery found beside an early quay dates the Greek port at Massalia to the early sixth century BCE. Pausanias associates the Massaliots with people who fled from Phocaea when the Persians attacked, decades after the port began. Strabo quotes Antiochus, who says Phocaean families sailed to Cyrnus and Massalia before going on to Elea. How many stayed at Massalia remains unknown. These accounts give no evidence of flight to Emporion.",
+      "sources": [
+        {
+          "source_id": "massalia_city_port_archaeology",
+          "locator": "Port museum, opening description. Founding around 600 BCE."
+        },
+        {
+          "source_id": "massalia_pausanias_10_8_6_greek",
+          "locator": "Greek text of 10.8.6. The Massaliots are described as part of the group that fled Harpagus."
+        },
+        {
+          "source_id": "massalia_antiochus_in_strabo",
+          "locator": "6.1.1, account attributed to Antiochus."
+        },
+        {
+          "source_id": "massalia_inrap_quay",
+          "locator": "Early quay and the East Mediterranean pottery found at its foot."
+        }
+      ]
+    },
+    "kayenta-salado": {
+      "heading": "Why Kayenta families moved south",
+      "basis": "reported_prior_disaster_displacement",
+      "text": "Archaeologists Jeffrey Dean and Jeffery Clark concluded that falling groundwater and drought made farming harder in the Kayenta homeland. They argue that this pushed many families to leave. Better farmland and ties to people in the south helped shape where families went. The evidence leaves individual households’ reasons open.",
+      "sources": [
+        {
+          "source_id": "kayenta_dean_clark_2013_departure",
+          "locator": "Printed pp. 21–22. Farming conditions, earlier contacts and the timing of emigration."
+        }
+      ]
+    },
+    "pipil-nicarao": {
+      "heading": "Why some families left their homes",
+      "basis": "reported_persecution_flight",
+      "text": "At Teoca, thirteen leaders and religious figures told Francisco de Bobadilla that their ancestors had fled people who made them work the land and mistreated them. They named Ticomega and Maguatega and said they did not know when their ancestors left. Juan de Torquemada recorded a tradition of flight from tribute demands in Soconusco. His account says some migrants later attacked their hosts in Nicaragua and survivors fled to Nicoya.",
+      "sources": [
+        {
+          "source_id": "oviedo_teoca_group_testimony",
+          "locator": "Oviedo, book XLII, chapter 2, p. 45"
+        },
+        {
+          "source_id": "torquemada_monarquia_iii_xl",
+          "locator": "Torquemada, book III, chapter 40, pp. 452–454"
+        },
+        {
+          "source_id": "pipil_fowler",
+          "locator": "Fowler (1989), pp. 32–36, on the place names and the scope of the two accounts"
+        }
+      ]
+    },
+    "asia-partition-india-pakistan-1947": {
+      "heading": "Where two families found land after fleeing",
+      "basis": "documented_refugee_settlement",
+      "text": "Iqbal Bibi recalled that Sikh neighbours warned her family of a planned attack. They left their village and reached Lahore. She said Pakistan gave the family six acres at Dunyapur for land they had left in Nawanshahr. Ajit Jaswant Singh recalled an attack on her convoy and her arrival in Amritsar. Her family received land at Banbhaura in India. She and her husband went on to Bareilly, where he was posted. Neither woman names the previous holders of the fields.",
+      "sources": [
+        {
+          "source_id": "partition_testimony_iqbal_bibi",
+          "locator": "Iqbal Bibi on the warning and the Dunyapur allotment"
+        },
+        {
+          "source_id": "partition_testimony_ajit_jaswant_singh",
+          "locator": "Ajit Jaswant Singh on the convoy, Banbhaura and Bareilly"
+        }
+      ]
+    },
+    "atlantic-loyalist-upper-canada-settlement": {
+      "heading": "Why Mohawk families came to the Bay of Quinte",
+      "basis": "documented_refugee_settlement",
+      "text": "The Mohawks of the Bay of Quinte trace this journey to families who lost their Mohawk Valley homes in the American Revolution. About twenty families paddled from Lachine and landed on 22 May 1784. Mississaugas met them there. The bay also held an older meaning for the newcomers. The Mohawk community remembers it as the birthplace of the Peacemaker.",
+      "sources": [
+        {
+          "source_id": "quinte_mohawk_landing",
+          "locator": "Community history of the landing and the Peacemaker"
+        }
+      ]
+    },
+    "af-sierra-leone-freetown-settler-colony": {
+      "heading": "How two settlers reached Freetown",
+      "basis": "documented_prior_flight",
+      "text": "Boston King described escaping slavery, finding protection in New York and settling at Birchtown in Nova Scotia. In 1792 he volunteered to go to Sierra Leone to preach. David George fled from Shelburne to Birchtown with his family after soldiers wrecked their home. They returned to Shelburne before he helped organize the later voyage to Freetown.",
+      "sources": [
+        {
+          "source_id": "boston_king_memoirs",
+          "locator": "King on refuge in 1783 and his decision in 1792, PDF pp. 8 and 18–19"
+        },
+        {
+          "source_id": "shelburne_david_george_life",
+          "locator": "George on his home, return and the voyage"
+        }
+      ]
+    },
+    "eu-greek-bulgarian-population-exchange": {
+      "heading": "Refugee families in Koufalia and around Kavakli",
+      "basis": "documented_refugee_settlement",
+      "text": "Greek refugees from Kavakli settled in Koufalia in Greece. Some took up homes that Bulgarian residents had left. The accounts identify the homes as a group. Which family occupied a particular home remains open. The municipal museum identifies Bulgarian refugees from eastern and western Thrace and from Aegean Macedonia among the people who settled in Kavakli and nearby villages. Its account covers two periods of Greek departures. It leaves open when each refugee family arrived and which house it occupied.",
+      "sources": [
+        {
+          "source_id": "gb_kavakli",
+          "locator": "Municipal chronology, paragraph covering 1905–1907 and 1923–1926"
+        },
+        {
+          "source_id": "gb_koufalia",
+          "locator": "Karatzouni, section 6.3.4, pp. 257–258. Homes in Koufalia and the refugee families’ shrine."
+        }
+      ]
+    },
+    "eu-cyprus-intercommunal-displacement": {
+      "heading": "Flight among incoming residents",
+      "basis": "documented_refugee_settlement",
+      "text": "The family from Mandria had left property behind after an attack. In Karavas they lived in a house whose former residents later visited. Their account connects the loss of one home with settlement in another. The number of families who shared this experience is unknown.",
+      "sources": [
+        {
+          "source_id": "cy_mandria_house",
+          "locator": "Household account, p. 11"
+        },
+        {
+          "source_id": "cy_mandria_survey",
+          "locator": "Mandria village survey"
+        }
+      ]
+    },
+    "atlantic-british-carolinas-georgia-settlement": {
+      "heading": "Why Salzburg families came to Georgia",
+      "basis": "documented_refugee_settlement",
+      "text": "After the archbishop ordered Protestants out of Salzburg in 1731, some families went to Georgia. In 1734 Mrs. Schweighofer told a pastor that a priest had tried to take one of her children on the journey. She kept the child with her. By July the pastors recorded houses built at Ebenezer at the Georgia trustees’ expense.",
+      "sources": [
+        {
+          "source_id": "ga_salzburg_patent",
+          "locator": "Salzburg expulsion order, 31 October 1731"
+        },
+        {
+          "source_id": "ga_ebenezer_diary",
+          "locator": "Pastors’ diary, 15 May and 14 July 1734, pp. 85 and 106"
+        }
+      ]
+    },
+    "atlantic-loyalist-maritimes-settlement": {
+      "heading": "Why Boston and Violet King went to Nova Scotia",
+      "basis": "documented_refugee_settlement",
+      "text": "Boston and Violet King had escaped slavery in the Carolinas. Boston recalled that people who had enslaved some of the fugitives came to New York to take them back. The British gave the Kings passage to Nova Scotia. Boston wrote that his party landed at Birchtown in August 1783 and that families built huts before winter.",
+      "sources": [
+        {
+          "source_id": "ns_king_memoir_1798",
+          "locator": "Boston King on New York and the August landing at Birchtown"
+        },
+        {
+          "source_id": "ns_port_roseway_kings_1783",
+          "locator": "Port Roseway register, entries for Violet and Boston King aboard L’Abondance"
+        }
+      ]
+    },
+    "asia-kashmir-partition-war-displacement": {
+      "heading": "Displacement before resettlement",
+      "basis": "documented_prior_flight",
+      "text": "During Khairati Lal’s forced absence, officials assigned some of his family’s land to people who had themselves been displaced. The court identifies them as a group. Their home villages and the circumstances of each household’s departure remain unknown.",
+      "sources": [
+        {
+          "source_id": "kashmir_review_gurmukh2008",
+          "locator": "OWP 813 and 814 of 2007, pp. 1–3 and 14–16"
+        }
+      ]
+    },
+    "atlantic-british-new-england-settlement": {
+      "heading": "English Separatists who found refuge in Holland",
+      "basis": "reported_persecution_flight",
+      "text": "Some of the people who founded Plymouth in 1620 had fled religious persecution in England. Their congregation took refuge in Holland and settled in Leiden. William Bradford describes several reasons for the later move overseas, including hard work and poor prospects in Leiden and the hope of spreading their faith. The note applies to the Plymouth settlers who shared that earlier flight.",
+      "sources": [
+        {
+          "source_id": "bradford_1898_leyden_refuge_and_plymouth",
+          "locator": "Book I, chs. 1–3, pp. 15–23 (flight and refuge); ch. 4, pp. 29–32 (reasons); chs. 7 and 10, pp. 72–73, 107 (departure and settlement)"
+        }
+      ]
+    },
+    "mena-zionist-settlement-ottoman-mandate-palestine": {
+      "heading": "Jewish refugees from Nazi persecution",
+      "basis": "reported_persecution_flight",
+      "text": "Some Jewish people reached Mandatory Palestine after fleeing Nazi persecution. In 1938 and 1939, teenager Klaus Langer wrote about his family’s efforts to leave Germany. He reached Palestine in January 1940. His parents and grandmother were unable to leave Germany.",
+      "sources": [
+        {
+          "source_id": "ushmm_mandate_german_jewish_flight",
+          "locator": "Seeking Safe Haven during the Holocaust, 1933–1945"
+        },
+        {
+          "source_id": "ushmm_klaus_langer_diary_escape",
+          "locator": "Diary entries and the museum’s account of Langer’s arrival, pp. 1–2"
+        }
+      ]
+    },
+    "han-taiwan": {
+      "heading": "Drought in Fujian",
+      "basis": "disputed_literary_tradition",
+      "text": "During a drought in Fujian, Huang Zongxi’s account says that Zheng Zhilong recruited people facing hunger, with the governor’s assent, and carried them to Taiwan to farm. The scale of the crossing is disputed.",
+      "sources": [
+        {
+          "source_id": "huang_zongxi_cixing_fujian_drought",
+          "locator": "Cixing shimo, 1958 reprint, p. 6"
+        },
+        {
+          "source_id": "hsieh_2023_jiulong_fujian_migration",
+          "locator": "Hsieh, discussion of early migration, pp. 16–17"
         }
       ]
     }

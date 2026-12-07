@@ -1,0 +1,943 @@
+{
+  "status": "private_reader_citation_review",
+  "record_count": 44,
+  "records": [
+    {
+      "event_id": "late-antique-sasanian-antioch-weh-antioch",
+      "title_as_recorded": "Procopius, Wars",
+      "source_reference_sha256": "efeb92de3750875283a85270205dc0726a0be6fd41a92dce69be5f62055af1a6",
+      "reading_links": [
+        {
+          "access_id": "access:930843be507dab378123",
+          "public_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/2D%2A.html",
+          "passage": "Dewing, Loeb vol. I, pp. 381 and 383, II.14.1–4"
+        }
+      ],
+      "citation_scope": "passage"
+    },
+    {
+      "event_id": "ancient-mauryan-kalinga-war-removal",
+      "title_as_recorded": "Aśoka, Major Rock Edict XIII, Hultzsch or Sircar edition",
+      "source_reference_sha256": "48021d1641e34bb20300b0c95d9db6e4490c9fb07fa8ab1a16302f19a6a80fd8",
+      "reading_links": [
+        {
+          "access_id": "access:19397c53cd0e6eb11196",
+          "public_url": "https://archive.org/details/InscriptionsOfAsoka.NewEditionByE.Hultzsch/page/n186/mode/1up",
+          "passage": "Major Rock Edict XIII, Kalsi, printed p. 47, sections A–B"
+        },
+        {
+          "access_id": "access:6883252b12196bbfbec9",
+          "public_url": "https://ignca.gov.in/Asi_data/42413.pdf#page=52",
+          "passage": "Major Rock Edict XIII, Shahbazgarhi, printed pp. 51–53"
+        }
+      ],
+      "citation_scope": "two_located_readings_original_edition_unspecified"
+    },
+    {
+      "event_id": "ancient-qin-eastern-elites-xianyang-resettlement",
+      "title_as_recorded": "Sima Qian, Shiji",
+      "source_reference_sha256": "1a5a20a14e44f60d0efa4833254c7cbb0a68745a8a47fa6c3e79b50220c5fd18",
+      "reading_links": [
+        {
+          "access_id": "access:4c419dff41c9a3aaa995",
+          "public_url": "https://www.chineseclassic.com/content/978",
+          "passage": "Chapter 6, 26th regnal year, 徙天下豪富於咸陽十二萬戶",
+          "relationship": "Alternate transcription of the same chapter. Its edition is unspecified."
+        }
+      ],
+      "citation_scope": "passage"
+    },
+    {
+      "event_id": "ancient-achaemenid-eretria-ardericca",
+      "title_as_recorded": "Herodotus, Histories",
+      "source_reference_sha256": "24942b1636ba6c2e3bcbd967a1c22b8a233302090c11babdccb3822043e66b1a",
+      "reading_links": [
+        {
+          "access_id": "access:4cf40a49de6a11a7fa71",
+          "public_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/6C%2A.html",
+          "passage": "Godley, Loeb vol. III, 6.100–102, 107, 115, 118–119"
+        }
+      ],
+      "citation_scope": "passage"
+    },
+    {
+      "event_id": "gr-roman-pometia-destruction-503-495",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "6beac2cc107cf007267e92a0ff97cd6b285183ba7e697cf43c4fcb3be0162c1a",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            25,
+            28
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=25"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          5,
+          8
+        ]
+      ],
+      "citation_scope": "revolt, chronology and site; Livy II.17 and II.25 for sale and deprivation",
+      "work_id": "access:1099117498ab955e7b0d",
+      "primary_companion": {
+        "work": "Livy, Ab urbe condita",
+        "sections": "2.17.5–7 and 2.25.5–6",
+        "url": "https://www.thelatinlibrary.com/livy/liv.2.shtml"
+      }
+    },
+    {
+      "event_id": "gr-roman-velitrae-conquest-colony-494-492",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "cd48c441dacd9ca1c136bdf6ff0a165dbf2079ecd9b123577c0718fcf784bb1d",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            34,
+            36
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=34"
+        },
+        {
+          "pdf_pages": [
+            82,
+            85
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=82"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          14,
+          16
+        ],
+        [
+          62,
+          65
+        ]
+      ],
+      "citation_scope": "the 494 event, repetition question and compelled recruitment",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-antium-conquest-integrated-colony-468-467",
+      "title_as_recorded": "Primary source 1: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "1138f17568f14920196ae700f168e6dea6065ed328ab09bc2aa619d4125dc48f",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            93,
+            100
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=93"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          73,
+          80
+        ]
+      ],
+      "citation_scope": "land distribution and mixed colonist body",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-ardea-taking-restitution-reorganization-446-442",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "7af4f8e176162ed6238bed73ab3355d8d5d7f06987afaf159416074c22c1a8ce",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            105,
+            109
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=105"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          85,
+          89
+        ]
+      ],
+      "citation_scope": "appropriation, protest and local priority in allotment",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-fidenae-exile-land-reallocation-428",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "8c8a0eee151b9473d50666a33185cc7991079f6301f829fc51d4484f455829fd",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            110,
+            110
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=110"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          90,
+          90
+        ]
+      ],
+      "citation_scope": "Ostia exile and allotment of war dead's land",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-fidenae-conquest-enslavement-426",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "094a1cff226154d89249fbb42dc4771bcfeb5360459009ebb586b57fdde7a89e",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            78,
+            78
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=78"
+        },
+        {
+          "pdf_pages": [
+            110,
+            110
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=110"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          58,
+          58
+        ],
+        [
+          90,
+          90
+        ]
+      ],
+      "citation_scope": "fall and later territorial hypothesis; Livy IV.34 for the captives",
+      "work_id": "access:1099117498ab955e7b0d",
+      "primary_companion": {
+        "work": "Livy, Ab urbe condita",
+        "sections": "4.34",
+        "url": "https://www.thelatinlibrary.com/livy/liv.4.shtml"
+      }
+    },
+    {
+      "event_id": "gr-roman-labici-colony-418-scope-control",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "f3e01c719faf61a30609270419cff8701e450666567a7d01ffc54424253bc6f0",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            113,
+            115
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=113"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          93,
+          95
+        ]
+      ],
+      "citation_scope": "colonist allotment and disputed legal form",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-bola-contested-land-taking-415-414",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "6eb3e2366e6443413f35594b718533872395b2fd073f27251d3be221e4484a0a",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            116,
+            119
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=116"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          96,
+          99
+        ]
+      ],
+      "citation_scope": "contested town and land; uncertain colony implementation",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-circeii-latin-refoundation-393",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "3f1250082c1b0fefba1ec69917a08d487083ba652ac82be88f630c7a097b657d",
+      "work_id": "access:1099117498ab955e7b0d",
+      "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=121",
+      "printed_page_range": [
+        101,
+        104
+      ]
+    },
+    {
+      "event_id": "gr-roman-vitellia-aequian-capture-flight-393",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "d9645db0acdef94ca83d779d2bad8271d61599d788f788f57e6752aa69c0dfef",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            119,
+            120
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=119"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          99,
+          100
+        ]
+      ],
+      "citation_scope": "capture and uncertain site; Livy V.29.3 for escape to Rome",
+      "work_id": "access:1099117498ab955e7b0d",
+      "primary_companion": {
+        "work": "Livy, Ab urbe condita",
+        "sections": "5.29.3",
+        "url": "https://www.thelatinlibrary.com/livy/liv.5.shtml"
+      }
+    },
+    {
+      "event_id": "gr-roman-bola-final-capture-destruction-389",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "510c47292b8fd6026d1a72400a7468af95e2d43ac17dacdfea32b269d3870566",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            118,
+            118
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=118"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          98,
+          98
+        ]
+      ],
+      "citation_scope": "Livy's capture and Chiabà's inferred definitive destruction",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-satricum-roman-conquest-colony-386-385",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "917efc0c76760f815abd314023f47a5295731f226f2092b017db73ec20e48c6c",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            135,
+            138
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=135"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          115,
+          118
+        ]
+      ],
+      "citation_scope": "conquest and colony decree",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-pomptine-division-settlement-383-358",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "c8837b3f9f47e4204ecdb35e136e1eb31879c351317de40617a0ad153046cda5",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            132,
+            134
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=132"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          112,
+          114
+        ]
+      ],
+      "citation_scope": "division commission and interpretation of tribal enrollment",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-satricum-countercapture-382",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "93319c00b6048aed56b23bba017e007bca0f9fe01c55aebfa73f821a903d66f7",
+      "work_id": "access:1099117498ab955e7b0d",
+      "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=135",
+      "printed_page_range": [
+        115,
+        116
+      ]
+    },
+    {
+      "event_id": "gr-roman-setia-foundation-382",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "c5118e9c12febec48e7df44329468982bbe6f4095f081af9d33418ebabb592cb",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            139,
+            142
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=139"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          119,
+          122
+        ]
+      ],
+      "citation_scope": "foundation, supplement and Latin status",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-satricum-latin-burning-377",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "db2cadfda4b36f75b307886aa7621faa201b99c9db805445c40fbc21fadae360",
+      "work_id": "access:1099117498ab955e7b0d",
+      "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=135",
+      "printed_page_range": [
+        115,
+        116
+      ]
+    },
+    {
+      "event_id": "gr-roman-satricum-roman-destruction-enslavement-346",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "2ba72f2fdf3bc564362d74d92916fae9ea4ee4ce9760f3975ba9000d08010368",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            136,
+            136
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=136"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          116,
+          116
+        ]
+      ],
+      "citation_scope": "demolition and fire; Livy VII.27 for captive reports",
+      "work_id": "access:1099117498ab955e7b0d",
+      "primary_companion": {
+        "work": "Livy, Ab urbe condita",
+        "sections": "7.27.7–9",
+        "url": "https://www.thelatinlibrary.com/livy/liv.7.shtml"
+      }
+    },
+    {
+      "event_id": "late-antique-sasanian-antioch-weh-antioch",
+      "title_as_recorded": "Procopius, Wars",
+      "source_reference_sha256": "73ab89830e77be738e6d348cfdbf0972c0a6c949e794834d39433ad2fca7bb5f",
+      "reading_links": [
+        {
+          "access_id": "access:930843be507dab378123",
+          "public_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/2D%2A.html",
+          "passage": "Dewing, Loeb vol. I, pp. 381 and 383, II.14.1–4"
+        }
+      ],
+      "citation_scope": "passage"
+    },
+    {
+      "event_id": "ancient-mauryan-kalinga-war-removal",
+      "title_as_recorded": "Aśoka, Major Rock Edict XIII, Hultzsch or Sircar edition",
+      "source_reference_sha256": "8c7db48c80aba7795c65876f6ccdba75083ddf51fbc78116ee59c311552d9942",
+      "reading_links": [
+        {
+          "access_id": "access:19397c53cd0e6eb11196",
+          "public_url": "https://archive.org/details/InscriptionsOfAsoka.NewEditionByE.Hultzsch/page/n186/mode/1up",
+          "passage": "Major Rock Edict XIII, Kalsi, printed p. 47, sections A–B"
+        },
+        {
+          "access_id": "access:6883252b12196bbfbec9",
+          "public_url": "https://ignca.gov.in/Asi_data/42413.pdf#page=52",
+          "passage": "Major Rock Edict XIII, Shahbazgarhi, printed pp. 51–53"
+        }
+      ],
+      "citation_scope": "two_located_readings_original_edition_unspecified"
+    },
+    {
+      "event_id": "ancient-qin-eastern-elites-xianyang-resettlement",
+      "title_as_recorded": "Sima Qian, Shiji",
+      "source_reference_sha256": "9e01d7e4993a3c6f0169a14bb4221ae9bc4c5a44308ba55feb015c93329b974f",
+      "reading_links": [
+        {
+          "access_id": "access:4c419dff41c9a3aaa995",
+          "public_url": "https://www.chineseclassic.com/content/978",
+          "passage": "Chapter 6, 26th regnal year, 徙天下豪富於咸陽十二萬戶",
+          "relationship": "Alternate transcription of the same chapter. Its edition is unspecified."
+        }
+      ],
+      "citation_scope": "passage"
+    },
+    {
+      "event_id": "ancient-achaemenid-eretria-ardericca",
+      "title_as_recorded": "Herodotus, Histories",
+      "source_reference_sha256": "4af7b327981096c09f6b4e40eee631ab5b6ac317abc2697b1187281eaaa2c28d",
+      "reading_links": [
+        {
+          "access_id": "access:4cf40a49de6a11a7fa71",
+          "public_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/6C%2A.html",
+          "passage": "Godley, Loeb vol. III, 6.100–102, 107, 115, 118–119"
+        }
+      ],
+      "citation_scope": "passage"
+    },
+    {
+      "event_id": "gr-roman-pometia-destruction-503-495",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "76224dd057f89ac8fb90b01c81c17fb250585cc1042e925afa6735e4ff9fdbeb",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            25,
+            28
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=25"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          5,
+          8
+        ]
+      ],
+      "citation_scope": "revolt, chronology and site; Livy II.17 and II.25 for sale and deprivation",
+      "work_id": "access:1099117498ab955e7b0d",
+      "primary_companion": {
+        "work": "Livy, Ab urbe condita",
+        "sections": "2.17.5–7 and 2.25.5–6",
+        "url": "https://www.thelatinlibrary.com/livy/liv.2.shtml"
+      }
+    },
+    {
+      "event_id": "gr-roman-velitrae-conquest-colony-494-492",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "2ba97be6c6dd8d43b7989425eee7ed3388938d298a78bcee02311993ebabefa5",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            34,
+            36
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=34"
+        },
+        {
+          "pdf_pages": [
+            82,
+            85
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=82"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          14,
+          16
+        ],
+        [
+          62,
+          65
+        ]
+      ],
+      "citation_scope": "the 494 event, repetition question and compelled recruitment",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-circeii-colonist-expulsion-491",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "bd3d975d03a30f5ab0f89d93d8b5d1061c42531e80e8523720ffef72be111382",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            123,
+            123
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=123"
+        },
+        {
+          "pdf_pages": [
+            125,
+            125
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=125"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          103,
+          103
+        ],
+        [
+          105,
+          105
+        ]
+      ],
+      "citation_scope": "expulsion of colonists in the early event",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-antium-conquest-integrated-colony-468-467",
+      "title_as_recorded": "Primary source 1: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "1fd9dd165348a36f81c4b130ac27f32ee2a99162e007cff638d1990e56cd8912",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            93,
+            100
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=93"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          73,
+          80
+        ]
+      ],
+      "citation_scope": "land distribution and mixed colonist body",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-ardea-taking-restitution-reorganization-446-442",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "ac39d782ed464746ae011fe2ea6159cff088116db2c9b8695748ac4b70bbd2f2",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            105,
+            109
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=105"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          85,
+          89
+        ]
+      ],
+      "citation_scope": "appropriation, protest and local priority in allotment",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-fidenae-exile-land-reallocation-428",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "63ca5a3d82872bcf607c4da02bf1387c5cb8538d5ecc5ca459c76b327cc65f18",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            110,
+            110
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=110"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          90,
+          90
+        ]
+      ],
+      "citation_scope": "Ostia exile and allotment of war dead's land",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-fidenae-conquest-enslavement-426",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "76ca42891a67c9de30f69b0d377c709d6009df21cf23a333361f62a811ab5b27",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            78,
+            78
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=78"
+        },
+        {
+          "pdf_pages": [
+            110,
+            110
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=110"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          58,
+          58
+        ],
+        [
+          90,
+          90
+        ]
+      ],
+      "citation_scope": "fall and later territorial hypothesis; Livy IV.34 for the captives",
+      "work_id": "access:1099117498ab955e7b0d",
+      "primary_companion": {
+        "work": "Livy, Ab urbe condita",
+        "sections": "4.34",
+        "url": "https://www.thelatinlibrary.com/livy/liv.4.shtml"
+      }
+    },
+    {
+      "event_id": "gr-roman-labici-colony-418-scope-control",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "051ed8fb91b661a994a7a21233b4adf59efc1baaf020d5f1ff5617b3025dbc58",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            113,
+            115
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=113"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          93,
+          95
+        ]
+      ],
+      "citation_scope": "colonist allotment and disputed legal form",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-bola-contested-land-taking-415-414",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "bb3d46ef3edf42183f92efdd61918522b51453783fa762af16076fbdc79df541",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            116,
+            119
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=116"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          96,
+          99
+        ]
+      ],
+      "citation_scope": "contested town and land; uncertain colony implementation",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-circeii-latin-refoundation-393",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "5a2f6160f047ed6d45d47b59652e74dedc1e6331840a44d0386564564983cb1b",
+      "work_id": "access:1099117498ab955e7b0d",
+      "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=121",
+      "printed_page_range": [
+        101,
+        104
+      ]
+    },
+    {
+      "event_id": "gr-roman-vitellia-aequian-capture-flight-393",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "36af095e45586763900a1ea1dbabdecc7bc86eea88a6c9c83297c046116130a7",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            119,
+            120
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=119"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          99,
+          100
+        ]
+      ],
+      "citation_scope": "capture and uncertain site; Livy V.29.3 for escape to Rome",
+      "work_id": "access:1099117498ab955e7b0d",
+      "primary_companion": {
+        "work": "Livy, Ab urbe condita",
+        "sections": "5.29.3",
+        "url": "https://www.thelatinlibrary.com/livy/liv.5.shtml"
+      }
+    },
+    {
+      "event_id": "gr-roman-bola-final-capture-destruction-389",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "c53047dbe7394fc92260a9677c0dfafa8187729071ac48541a62077bbe998683",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            118,
+            118
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=118"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          98,
+          98
+        ]
+      ],
+      "citation_scope": "Livy's capture and Chiabà's inferred definitive destruction",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-sutrium-nepet-colonial-reorganization-389-373",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "23746c629681a7702c7a19e2109c462e02b6721360fb39c5413cb91e37bc83a5",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            144,
+            148
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=144"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          124,
+          128
+        ]
+      ],
+      "citation_scope": "attacks, colonial dates and status",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-satricum-roman-conquest-colony-386-385",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "90fec03b85f7c0092952f504a9ed65df1637aa81d76b22a564cceeef2d9e69ac",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            135,
+            138
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=135"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          115,
+          118
+        ]
+      ],
+      "citation_scope": "conquest and colony decree",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-pomptine-division-settlement-383-358",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "a1d57c6f50143230415900853ef1ad34535a6439645fbe4529c5234201661542",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            132,
+            134
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=132"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          112,
+          114
+        ]
+      ],
+      "citation_scope": "division commission and interpretation of tribal enrollment",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-satricum-countercapture-382",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "90689c4c5868b21f212ccce571b9619c4ca90082907cda3f0fe5379b1b7c77a1",
+      "work_id": "access:1099117498ab955e7b0d",
+      "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=135",
+      "printed_page_range": [
+        115,
+        116
+      ]
+    },
+    {
+      "event_id": "gr-roman-setia-foundation-382",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "8a70e4df35a6e50e4a5911e2c81d18b9a1f3be1ec056b628652aeb678ead4fbc",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            139,
+            142
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=139"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          119,
+          122
+        ]
+      ],
+      "citation_scope": "foundation, supplement and Latin status",
+      "work_id": "access:1099117498ab955e7b0d"
+    },
+    {
+      "event_id": "gr-roman-satricum-latin-burning-377",
+      "title_as_recorded": "Chiabà (2011), priscae Latinae coloniae study",
+      "source_reference_sha256": "35fb9f122b154fa2ddc431f15180cb57131eab44ed1d1bc3b83a842ff0ea7022",
+      "work_id": "access:1099117498ab955e7b0d",
+      "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=135",
+      "printed_page_range": [
+        115,
+        116
+      ]
+    },
+    {
+      "event_id": "gr-roman-satricum-roman-destruction-enslavement-346",
+      "title_as_recorded": "Primary source 2: chiaba-2011-priscae-latinae-coloniae.pdf",
+      "source_reference_sha256": "a7224011f5bfcf42d7ed65c8498db8aa88c9c08c193dd6a9718193cd6e6e0006",
+      "passage_ranges": [
+        {
+          "pdf_pages": [
+            136,
+            136
+          ],
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/0a1e1398-e286-4aff-90e3-edffe166e4c0/content#page=136"
+        }
+      ],
+      "printed_page_ranges": [
+        [
+          116,
+          116
+        ]
+      ],
+      "citation_scope": "demolition and fire; Livy VII.27 for captive reports",
+      "work_id": "access:1099117498ab955e7b0d",
+      "primary_companion": {
+        "work": "Livy, Ab urbe condita",
+        "sections": "7.27.7–9",
+        "url": "https://www.thelatinlibrary.com/livy/liv.7.shtml"
+      }
+    }
+  ]
+}

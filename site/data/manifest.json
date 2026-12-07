@@ -1,12 +1,11 @@
 {
   "status": "public_working_data_snapshot",
-  "build_id": "20261006e",
-  "published_at": "2026-10-04",
+  "build_id": "20261207a",
   "active_release": "second_pass_v7_676",
-  "selected_release": "second_pass_v7_676",
-  "prepared_only": false,
   "active_events": 676,
-  "file_count": 266,
+  "current_atlas_cases": 586,
+  "playback_stops": 600,
+  "file_count": 268,
   "license_scope": "Original structured research fields: CC-BY-4.0; original narrative prose and graphics: CC-BY-SA-4.0; original software: MIT. Third-party quotations, code, and map data retain their own terms. See LICENSE.md and THIRD_PARTY_NOTICES.md; file format alone does not determine all rights.",
   "rights_notice": "LICENSE.md",
   "exclusions": [
@@ -15,13 +14,15 @@
     "scratch and temporary files",
     "raw model/coder journals"
   ],
+  "publication_status": "PUBLICATION_STATUS.json",
+  "authoring_provenance": "atlas/authoring_provenance.json",
   "files": [
     {
       "category": "licensing",
       "public_path": "LICENSE.md",
       "source_path": "LICENSE.md",
-      "bytes": 4540,
-      "sha256": "4cc5e22ed25e9870fe7ad7c5d71d154e29f21041b84e46d70d07ae4857286c9e",
+      "bytes": 4973,
+      "sha256": "da166ddd45cb04d081738d733678418506c9cd4d347e710f35bdad0883e13abb",
       "media_type": "text/markdown",
       "component_licenses": "CC-BY-SA-4.0 (original prose only)",
       "rights_notice": "LICENSE.md"
@@ -80,8 +81,8 @@
       "category": "reference",
       "public_path": "PUBLICATION_STATUS.json",
       "source_path": "data/PUBLICATION_STATUS.json",
-      "bytes": 6566,
-      "sha256": "74ac15509b9440706d3c6bce9667b292ff742f82ccb9a219cdc0dd64dbea69f8",
+      "bytes": 3690,
+      "sha256": "573ea61abf437cd791308e2935e2517135fb34616fd1d0495ffd01e67f0a94ec",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -100,8 +101,8 @@
       "category": "atlas",
       "public_path": "atlas/ATLAS_AUTHORING_PARTITION.json",
       "source_path": "data/atlas/ATLAS_AUTHORING_PARTITION.json",
-      "bytes": 46185,
-      "sha256": "748037157cfb73d9998ecacd26a091c6440020294238a1820e8a68aa7b58dad6",
+      "bytes": 39255,
+      "sha256": "b04fecdc8c80a74f898ccc29824a838739f4bc7de28d74b01613b24f9bcd0567",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -110,8 +111,8 @@
       "category": "atlas",
       "public_path": "atlas/atlas_profiles.json",
       "source_path": "data/atlas/atlas_profiles.json",
-      "bytes": 2482396,
-      "sha256": "7184d9d470bdf38ede1fefb70504c48c7448a543fd237ba89741168458eb0689",
+      "bytes": 2717036,
+      "sha256": "ead18ace1a0a2540d908ef7bc4ad4502c0c026581ec70c6abc0c29bfec496fb6",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -120,8 +121,8 @@
       "category": "atlas",
       "public_path": "atlas/authoring_provenance.json",
       "source_path": "data/atlas/authoring_provenance.json",
-      "bytes": 11461,
-      "sha256": "79892920b44d4f9f7e6dfe60898f6ff6eca81bffbdeecee4ea98fe5145f7f6b1",
+      "bytes": 2739,
+      "sha256": "4e6c31f22fd3336c76d546dcfa07da1d4f55a2d189baf76902c593a8be0d3f5a",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -140,8 +141,8 @@
       "category": "atlas",
       "public_path": "atlas/existing_atlas_cases.json",
       "source_path": "data/atlas/existing_atlas_cases.json",
-      "bytes": 1629683,
-      "sha256": "b3dcd00015c3226b8f42d02851d3f0cdfa254662100c2f043feab996ddf96196",
+      "bytes": 1883639,
+      "sha256": "cf895cef8fb1bc4c23d4110b1014ba963df1b653d7ae9a21d5c6d2c63469b4fc",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -150,8 +151,8 @@
       "category": "atlas",
       "public_path": "atlas/existing_atlas_inventory.csv",
       "source_path": "data/atlas/existing_atlas_inventory.csv",
-      "bytes": 568236,
-      "sha256": "e5f72d7be023fd0408dd23a59e0cc05a1cc596aff29ca865f48ed8f6b3592323",
+      "bytes": 709848,
+      "sha256": "be63b58bf49f57adb691bd02b04546c26e5a36492da2c100b3bfd545bc4f1dd2",
       "media_type": "text/csv",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -160,8 +161,8 @@
       "category": "atlas",
       "public_path": "atlas/existing_atlas_sources.json",
       "source_path": "data/atlas/existing_atlas_sources.json",
-      "bytes": 479430,
-      "sha256": "057a5de4db1f2dde0dd7ae20f02f7d98b42d0dc2a50f4dc0cf0fe3b0b3f5abb9",
+      "bytes": 662151,
+      "sha256": "e1e404dfd5e30405dc7b3bd32dbce6fc59937b2af146f868c626d533f241fc1d",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -170,8 +171,8 @@
       "category": "atlas",
       "public_path": "atlas/existing_atlas_summary.json",
       "source_path": "data/atlas/existing_atlas_summary.json",
-      "bytes": 28095,
-      "sha256": "2221d667139818b943cac6ac2d79f30e49c3a098c0e9a87a75c442dfa43d3b7f",
+      "bytes": 30863,
+      "sha256": "109df9d64f01e84d916c9053d076b3eb777c5d6938adc27dbd7e4cf7e3b62aab",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -180,8 +181,8 @@
       "category": "atlas",
       "public_path": "atlas/incoming_flight_notes.json",
       "source_path": "data/atlas/incoming_flight_notes.json",
-      "bytes": 13865,
-      "sha256": "4d74d232ea18bc0e6a0c668a6567a9845121ad103dddaa11cb11a34b725f8a8b",
+      "bytes": 30928,
+      "sha256": "7afa12e23ed46acb832432bd6ef7032bee09652a519ac6ac74d8b1aee58c8b6f",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -439,9 +440,9 @@
     {
       "category": "bibliography",
       "public_path": "bibliography/current/METADATA_STATUS.json",
-      "source_path": "reviewed-authoring-exports/bibliography/current/METADATA_STATUS.json",
-      "bytes": 125252,
-      "sha256": "9450bf35412fa530f75eddeef6263c0774d51f3298aed037859567696a37a206",
+      "source_path": "data/bibliography/current/METADATA_STATUS.json",
+      "bytes": 131687,
+      "sha256": "313a24ff902886d3fd93f5c32b701baabfcdf4376fec97233c8eb8ffb58196c1",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -479,9 +480,9 @@
     {
       "category": "bibliography",
       "public_path": "bibliography/current/SUMMARY.json",
-      "source_path": "reviewed-authoring-exports/bibliography/current/SUMMARY.json",
-      "bytes": 3914,
-      "sha256": "b980f8d4dd1b07356a514ceef50ef512819663d1cef1dcf86f66e12f9eccb93f",
+      "source_path": "data/bibliography/current/SUMMARY.json",
+      "bytes": 10588,
+      "sha256": "f9ae97e4ea894398b88dc51dc5d60eb24355638f22f660d67b2dc17fed61801d",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -518,6 +519,16 @@
     },
     {
       "category": "bibliography",
+      "public_path": "bibliography/current/legacy_citation_passage_links.json",
+      "source_path": "data/bibliography/current/legacy_citation_passage_links.json",
+      "bytes": 33062,
+      "sha256": "d5dcc1e9df2c6252dd524908fa59d772d41dcf24735925a6cb7b3b4166232d88",
+      "media_type": "application/json",
+      "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
+      "rights_notice": "LICENSE.md"
+    },
+    {
+      "category": "bibliography",
       "public_path": "bibliography/current/source_occurrence_access_updates.json",
       "source_path": "monograph/bibliography_current_access_20260913/source_occurrence_access_updates.json",
       "bytes": 1577,
@@ -540,8 +551,18 @@
       "category": "bibliography",
       "public_path": "bibliography/current/source_occurrences.json",
       "source_path": "data/bibliography/current/source_occurrences.json",
-      "bytes": 4221550,
-      "sha256": "3444af2021ae377349c45232c04e041f4c4077fa4525c2fd58e1a67142bcada8",
+      "bytes": 4813633,
+      "sha256": "c622bddc82db8f95994f23eeb4f9d979f3bd9e10f395a017ad50f9b574d9f55a",
+      "media_type": "application/json",
+      "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
+      "rights_notice": "LICENSE.md"
+    },
+    {
+      "category": "bibliography",
+      "public_path": "bibliography/current/source_use_lookup.json",
+      "source_path": "data/bibliography/current/source_use_lookup.json",
+      "bytes": 2365023,
+      "sha256": "d54712c67b3b4e95d89d2837ec0f0a9d4ee612ba61390c1ac630497bed2a3951",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -550,8 +571,8 @@
       "category": "bibliography",
       "public_path": "bibliography/current/typed_metadata.json",
       "source_path": "data/bibliography/current/typed_metadata.json",
-      "bytes": 4224982,
-      "sha256": "ebcb5a447694f485c30966935ba9bd95a86ea1fe1250015c1a58c608fb0c997b",
+      "bytes": 5729185,
+      "sha256": "f59aeef47a054fe845e36108d30f8ac359071a6b6964d5a5769ffe304860887a",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -570,8 +591,8 @@
       "category": "bibliography",
       "public_path": "bibliography/current/work_inventory.json",
       "source_path": "data/bibliography/current/work_inventory.json",
-      "bytes": 1304950,
-      "sha256": "3dce5a01090b2f9cfdb94b0e6ba98632245521c7d8af831738f79a211cc85bd9",
+      "bytes": 1625440,
+      "sha256": "ba504604f863e2c6bbeea58ed53ee18ff38585eecf417702be600d496074ac77",
       "media_type": "application/json",
       "component_licenses": "CC-BY-4.0 (structured data); CC-BY-SA-4.0 (original narrative prose)",
       "rights_notice": "LICENSE.md"
@@ -2677,44 +2698,29 @@
       "rights_notice": "LICENSE.md"
     }
   ],
+  "published_at": "2026-12-07T21:55:31Z",
+  "selected_release": "second_pass_v7_676",
+  "prepared_only": false,
   "authoring_preparation_only": false,
-  "current_atlas_cases": 540,
-  "playback_stops": 552,
-  "authoring_provenance": "atlas/authoring_provenance.json",
-  "bibliography_mapping_sha256": "674be4ace26770e2ede808ca3ae5b2f3a57745fc54759790548bc30d082bc472",
-  "bibliography_counts": {
-    "works": 1483,
-    "occurrences": 6220,
-    "access_urls": 1515,
-    "public_cases": 540,
-    "playback_stops": 552,
-    "public_case_occurrences": 1334,
-    "case_linked_occurrence_records_including_prospective_scopes": 1335,
-    "native_public_case_source_links": 1334,
-    "source_registry_entries": 1378,
-    "new_occurrences": 6,
-    "old_occurrences_preserved": 6214,
-    "new_works": 4
-  },
   "publishable_authoring": true,
-  "publication_status": "PUBLICATION_STATUS.json",
-  "deployment_status": "not_recorded_by_publication_builder",
+  "bibliography_mapping_sha256": "61a921ea28ca61abfbf83e77d6209c885727d83d0fc3fb4a6658730d62d0c772",
   "bibliography_metadata_status": {
     "schema": "bibliography_exact_metadata_status_counts_v1",
     "source": "bibliography/current/typed_metadata.json",
-    "source_sha256": "ebcb5a447694f485c30966935ba9bd95a86ea1fe1250015c1a58c608fb0c997b",
+    "source_sha256": "f59aeef47a054fe845e36108d30f8ac359071a6b6964d5a5769ffe304860887a",
     "record_unit": "one typed work/access record; not an occurrence, passage or person",
-    "records": 1483,
+    "records": 1996,
     "metadata_status_counts": {
-      "accepted_source_identity_locus_separate": 15,
-      "accepted_source_identity_no_publication_date": 1,
+      "accepted_source_identity_locus_separate": 53,
+      "accepted_source_identity_no_publication_date": 9,
       "container_identity_reconciled_chapter_link_corrected": 1,
       "corrected_identifier_verified": 3,
-      "deposited_metadata_identity_screened": 114,
-      "metadata_identity_reconciled_locus_separate": 964,
+      "deposited_metadata_identity_screened": 98,
+      "metadata_identity_reconciled_locus_separate": 1797,
+      "prepared_source_identity_locus_bound": 3,
       "primary_identity_verified_from_frozen_source": 3,
-      "prior_pilot_review_preserved": 29,
-      "secondary_inventory_unresolved": 352,
+      "prior_pilot_review_preserved": 26,
+      "secondary_inventory_unresolved": 2,
       "source_identity_reconciled_identifier_unresolved": 1
     },
     "status_semantics": {
@@ -2727,7 +2733,8 @@
       "primary_identity_verified_from_frozen_source": "Identity was verified from the frozen primary source. Other metadata fields and passage claims retain their recorded limits.",
       "container_identity_reconciled_chapter_link_corrected": "Container identity is reconciled and the chapter link corrected. This does not certify all fields or passages.",
       "source_identity_reconciled_identifier_unresolved": "Source identity is reconciled; its identifier remains unresolved.",
-      "accepted_source_identity_no_publication_date": "Source identity was accepted. Its publication date remains unknown; passage limits and other metadata fields remain separate."
+      "accepted_source_identity_no_publication_date": "Source identity was accepted. Its publication date remains unknown; passage limits and other metadata fields remain separate.",
+      "prepared_source_identity_locus_bound": "Identity and locator are bound for this private flight-note proposal."
     },
     "completion_limit": "Identity review, passage location, source access and preferred-field completion are separate. No binary fully-reviewed or fully-unresolved total is inferred.",
     "binary_counters_removed": [
@@ -2735,28 +2742,15 @@
       "unresolved"
     ]
   },
-  "public_privacy_projection": {
-    "version": "r40-privacy-projection-source345-rss75",
-    "notice": "The public provenance files now omit private work paths. Their hashes differ from the archived originals. The case accounts, scores and calculations stay the same.",
-    "original_statistical_release_unchanged": true,
-    "case_accounts_scores_and_calculations_unchanged": true,
-    "derivative_public_provenance": {
-      "data/bibliography/current/source_occurrences.json": {
-        "original_sha256": "4af21cbfe376fc610ff89664307f2f811bd6931b4d3aa2b13e2258273e226fc6",
-        "public_copy_sha256": "3444af2021ae377349c45232c04e041f4c4077fa4525c2fd58e1a67142bcada8"
-      },
-      "data/bibliography/current/typed_metadata.json": {
-        "original_sha256": "bec66a0446637f739d58d002176327e785395709b4707af3220e2ce892173d04",
-        "public_copy_sha256": "ebcb5a447694f485c30966935ba9bd95a86ea1fe1250015c1a58c608fb0c997b"
-      },
-      "data/releases/second_pass_v7_676/results/date_metadata_addendum/RUN_MANIFEST.json": {
-        "original_sha256": "3fbdfb07642d9aac23cbddd4d98e220a590d2e8b0fcca6191128b80c8d304cf7",
-        "public_copy_sha256": "953b32fb2a58710dd2549be35e322b534c4f6b86e3efe48a157cd958c0aef679"
-      },
-      "data/releases/second_pass_v7_676/results/date_metadata_addendum/MAIN_ACCEPTANCE.md": {
-        "original_sha256": "e3d87b1bbafe655a423e0802a650cce7dbb3c4edb47beb3a91c2f09fa45e7cb5",
-        "public_copy_sha256": "47125e0d19e26c1a2f8b440b77a064c610f925e74552b44d09de3834ae4b9076"
-      }
+  "deployment_status": "not_recorded_by_publication_builder",
+  "public_release_privacy_copies": {
+    "results/date_metadata_addendum/MAIN_ACCEPTANCE.md": {
+      "canonical_sha256": "e3d87b1bbafe655a423e0802a650cce7dbb3c4edb47beb3a91c2f09fa45e7cb5",
+      "public_sha256": "47125e0d19e26c1a2f8b440b77a064c610f925e74552b44d09de3834ae4b9076"
+    },
+    "results/date_metadata_addendum/RUN_MANIFEST.json": {
+      "canonical_sha256": "3fbdfb07642d9aac23cbddd4d98e220a590d2e8b0fcca6191128b80c8d304cf7",
+      "public_sha256": "953b32fb2a58710dd2549be35e322b534c4f6b86e3efe48a157cd958c0aef679"
     }
   }
 }
