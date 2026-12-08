@@ -70,10 +70,12 @@ release used, and the access date. Archived site snapshots use
 [DOI 10.5281/zenodo.23410511](https://doi.org/10.5281/zenodo.23410511).
 The first archived version is build `20261006e`, release `second_pass_v7_676`:
 [DOI 10.5281/zenodo.23410512](https://doi.org/10.5281/zenodo.23410512).
+Build `20261207a` with the same statistical release is archived as
+[DOI 10.5281/zenodo.24961600](https://doi.org/10.5281/zenodo.24961600).
 The [repository](https://github.com/talbert/taking-their-land) has the current
 public snapshot. Later commits do not change the archived version.
 
-[Project website](https://latrian.dyndns.org/takingtheirland/)
+[Project website](https://takingtheirland.org/)
 
 ## Updating
 
