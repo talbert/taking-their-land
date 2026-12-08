@@ -3,7 +3,7 @@
   "atlas_build": "20261207a",
   "statistical_release": "second_pass_v7_676",
   "publication_url": "https://latrian.dyndns.org/takingtheirland/",
-  "publication_receipt_sha256": "4001c77cfe692a89e444e09bc51395e2a42d408e505a11f4869c1a4ad38b5efa",
+  "publication_receipt_sha256": "fb1b84933d061dc8d9f2904b7cba0d364f6ba5e94d1483fcfcae7f8a8dbf123e",
   "private_research_history_included": false,
   "files": {
     "LICENSE.md": "da166ddd45cb04d081738d733678418506c9cd4d347e710f35bdad0883e13abb",
@@ -12,7 +12,7 @@
     "LICENSES/MIT.txt": "9f073e0d2c33e33de5a10f5699795c15a8a332837495c391b4d05535a34059b4",
     "LICENSES/d3-geo-LICENSE.txt": "3e3edc1224eec9c39cd26491a21304a62883c1e5b6a65c5283ccc7a6cc94baee",
     "LICENSES/d3-interpolate-LICENSE.txt": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
-    "README.md": "aa6acc25faca491688337121353531ec7fb9e8478eff738ece3c8c89a356788d",
+    "README.md": "e2ea720b17be2e04b9ee568b9985bb15a907d33b904b3ab1f1af0d524bc9719a",
     "THIRD_PARTY_NOTICES.md": "8dc0cdf57c1613c36d0e59791f98f12d9e53b89e16aabf2c5d2b6c6852499b63",
     "site/9d38f0690a5308f1472afcd8a741c27d.txt": "c3c138cf342357515fbe77337dd587fb5bf7f438033aa961e776f403f65be5d5",
     "site/PUBLICATION.json": "a254583e8ce81b5568f8824e435be3718cb1f66427cbb603bba0d4ad25157f30",
