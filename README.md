@@ -81,5 +81,8 @@ Each export must come from a verified publication bundle and retain its
 snapshot identifiers. Do not overwrite a frozen statistical release with
 unpromoted corrections. Each refresh is a new commit after live checks pass.
 The snapshot export omits the private research history and source captures.
-Zenodo archives published GitHub releases. Create a release only for a frozen
-statistical release. Ordinary site updates get no release tag or new DOI.
+Zenodo archives published GitHub releases. A release is made for each frozen
+statistical release, and for an atlas build when the author chooses to archive
+one. Each release names its atlas build and its statistical release. A new
+atlas build is not a new statistical release. Site updates between releases
+are commits only, with no release and no new DOI.
