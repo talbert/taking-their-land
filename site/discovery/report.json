@@ -1,16 +1,16 @@
 {
   "schema": "public-discovery-aggregate-and-dated-disclosures-v2",
-  "version": "r64-source696-science133",
-  "as_of_utc": "2026-11-02T00:18:40.990348+00:00",
+  "version": "r65-discovery-813-december-review",
+  "as_of_utc": "2026-12-08T04:54:34+00:00",
   "status": "dated_partial_search_report",
   "research_records": {
-    "total": 696,
-    "candidates": 335,
-    "located_leads": 355,
+    "total": 813,
+    "candidates": 389,
+    "located_leads": 418,
     "controls": 2,
     "search_leads": 4
   },
-  "known_ordinary": 50,
+  "known_ordinary": 42,
   "holds": 64,
   "source_work": {
     "partial_attempts": 86,
@@ -10274,11 +10274,11 @@
     "frozen_statistical_events": 676,
     "inactive_scientific_memberships": 133,
     "scientific_activations": 0,
-    "live_atlas_cases": 540,
-    "live_playback_stops": 552,
-    "public_source_notes": 690,
+    "live_atlas_cases": 586,
+    "live_playback_stops": 600,
+    "public_source_notes": 807,
     "public_map_notes": 151,
-    "posts": 99
+    "posts": 100
   },
   "global_coverage_percentage": null,
   "search_prompts_are_discovery_aids": true,
@@ -26795,5 +26795,35 @@
       "Early North America and South Asia are priorities. Search work still spans all regions and eras. Population frames, recall checks and reviews of empty cells have gaps. Case drafts, bibliography, flight origins, impact and world population work remain open. Audio is last."
     ],
     "channel_completion_meaning": "A bounded source search may cover only part of an era. Full era closure needs source scope, method, recall and exclusion checks."
+  },
+  "previous_snapshot": {
+    "version": "r64-source696-science133",
+    "as_of_utc": "2026-11-02T00:18:40.990348+00:00",
+    "research_records": {
+      "total": 696,
+      "candidates": 335,
+      "located_leads": 355,
+      "controls": 2,
+      "search_leads": 4
+    },
+    "known_ordinary": 50,
+    "holds": 64,
+    "scope": {
+      "frozen_statistical_events": 676,
+      "inactive_scientific_memberships": 133,
+      "scientific_activations": 0,
+      "live_atlas_cases": 540,
+      "live_playback_stops": 552,
+      "public_source_notes": 690,
+      "public_map_notes": 151,
+      "posts": 99
+    }
+  },
+  "scope_dates": {
+    "atlas_and_queue": "2026-12-07T23:52:52.147859+00:00",
+    "selected_ledger": "2026-11-25T22:50:16.092530+00:00",
+    "source_note_projection": "2026-11-26",
+    "map_note_snapshot": "2026-11-02",
+    "matrix_search_work_and_scientific_counts": "2026-11-02T00:18:40.990348+00:00"
   }
 }

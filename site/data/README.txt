@@ -1,5 +1,6 @@
 Taking their land public data snapshot
-Build 20261207a
+Publication build 20261211qd
+Atlas build 20261211qd
 
 586 cases and 600 stops. The active statistical release has 676 events.
 

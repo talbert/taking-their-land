@@ -467,6 +467,8 @@ body.is-traveling .dwell-bar { visibility: hidden; }
 .geo-actor.on { opacity: .95; }
 .geo-label { font-family: var(--sans); fill: var(--ink-3); opacity: 0; transition: opacity .4s; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; }
 .geo-label.on { opacity: 1; }
+/* until a scene's labels have been laid out (its first animation frame) none of them is painted */
+.geo-prelayout .geo-label { visibility: hidden; }
 /* caption layout: when a scene's captions cannot all be placed clear of one another, only the current step's caption shows */
 #routes.geo-seq .geo-label.cap.on { opacity: 0; transition: opacity .12s; }
 #routes.geo-seq .geo-label.cap.on.cur { opacity: 1; transition: opacity .12s .1s; }
@@ -947,6 +949,18 @@ body.caption-on #year-hud.is-extended-date { font-size: 18px; }
 .native-range-row-label{color:var(--ink-2);font:10px var(--sans)}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Taking their land updates" href="updates/feed.xml">
+<style id="ipc-111-mobile-rail">
+@media (max-width: 880px) {
+  main:has(#rail > .reader-act) {
+    grid-template-rows: minmax(128px, min(46vh, calc(100% - 248px))) minmax(248px, 1fr);
+    overflow-y: auto;
+  }
+
+  #rail:has(> .reader-act) {
+    scroll-padding-block-start: 4rem;
+  }
+}
+</style>
 </head>
 <body class="is-title">
 <div id="app">
@@ -1035,7 +1049,7 @@ body.caption-on #year-hud.is-extended-date { font-size: 18px; }
     <div id="tl-track"></div>
   </div>
 
-  <details id="methods" data-build="20261207a">
+  <details id="methods" data-build="20261211qd">
     <summary>Reading this atlas</summary>
     <div class="methods-body">
       <p><strong>What this maps.</strong> The inclusion rule is documented land-taking or forced territorial removal, not migration alone. A qualifying case can involve settlement, conquest, demographic displacement, expulsion without replacement, or clearance for state or project use. This selected collection can reveal recurring combinations; it has no representative denominator of peaceful encounters and cannot establish universal inevitability or compare peoples' propensities. Held and excluded candidates remain in the research record with their reasons.</p>
@@ -8271,6 +8285,7 @@ function clearAllRegionFilters() {
 function filtersChanged() {
   state.filterVersion++;
   clearPlaybackEnding();
+  const programmeChanged = refreshFilteredProgramme();
   renderFilterStrip();
   layoutTimeline();
   if (!visibleEvents().length) showNoMatchingStops();
@@ -8278,7 +8293,7 @@ function filtersChanged() {
     if (state.mode === "empty") {
       state.mode = "title"; railTitle();
     } else if (state.mode === "epilogue") drawAllRoutes();
-    else if (curEvent && state.mode !== "title" && !eventVisible(curEvent)) {
+    else if (!programmeChanged && curEvent && state.mode !== "title" && !eventVisible(curEvent)) {
       let replacement = stepVisible(state.idx, state.direction);
       if (replacement < 0) replacement = stepVisible(state.idx, -state.direction);
       if (replacement < 0) replacement = playbackStartIdx();
@@ -8578,7 +8593,11 @@ function geometryDwellFloor(ev) {
   const g = ev && ev.c && ev.c.geometry;
   if (!g || REDUCED) return 0;
   const n = g.events.filter(e => e.period === undefined || e.period === ev.pi).length;
-  return n > 4 ? geometrySceneDuration(n) + .8 * QA_TIME_SCALE : 0;
+  if (n > 4) return geometrySceneDuration(n) + .8 * QA_TIME_SCALE;
+  if (!n) return 0;
+  // short scenes (December 2026 pacing item): the dwell waits for the last step's motion (one beat) and holds it .8 s
+  const SL = geometrySceneSlots(n), beat = Math.min(1.5, Math.max(.7, (n > 1 ? SL.span / (n - 1) : .5) * SL.secs * .5));
+  return ((n > 1 ? SL.a + SL.span : .18) * SL.secs + beat + .8) * QA_TIME_SCALE;
 }
 // Caption layout, in screen pixels at the camera the scene was built for. Each caption tries its authored position,
 // then a fixed list of nearby offsets, and takes the first one that is inside the visible map and clear (2 px) of the
@@ -9023,11 +9042,14 @@ function buildGeometryScene(ev) {
   const scene = { c, steps, motions, t: 0, dur: geometrySceneDuration(n), autoplay: !state.playing, last: null, sequenced: false, captions: caps.length, capIdx: -1, laidOut: false };
   ordered.forEach((_, idx) => { if (caps.some(t => +t.dataset.cap === idx)) at(slot(idx), () => { scene.capIdx = idx; if (scene.sequenced) geoCurrentCaption(caps, idx); }); });
   // Labels are laid out on the scene's first animation frame, not at build: the place markers they must avoid are
-  // drawn after the scene is built. No caption is visible before then.
+  // drawn after the scene is built. No label is painted before then: a label switched on in the frame it is created
+  // skips its fade and would otherwise show for one frame at its authored position, on top of a neighbour.
+  fp.classList.add("geo-prelayout"); routes.classList.add("geo-prelayout");
   const layout = () => {
     if (scene.laidOut) return;
     scene.laidOut = true;
     try { scene.sequenced = geoLayoutCaptions(caps, fp); } catch (err) { console.error("geometry caption layout failed for " + c.id + ": " + err.message); }
+    fp.classList.remove("geo-prelayout"); routes.classList.remove("geo-prelayout");
     routes.classList.toggle("geo-seq", scene.sequenced);
     if (scene.sequenced && scene.capIdx >= 0) geoCurrentCaption(caps, scene.capIdx);
   };
@@ -9427,7 +9449,7 @@ async function copyCaseLink(ev, button) {
   }
   button.textContent = copied ? "Copied" : "Link ready";
   button.title = copied ? "Paused link copied" : "Copy this URL from the address bar";
-  setTimeout(() => { if (button.isConnected) { button.textContent = "Copy link"; button.title = "Copy a paused link to this case"; } }, 1500);
+  setTimeout(() => { if (button.isConnected) { button.textContent = "Copy link"; button.title = progHere() ? "Copy a paused link to this programme" : "Copy a paused link to this case"; } }, 1500);
 }
 
 /* ---------- private feedback ---------- */
@@ -9928,7 +9950,7 @@ document.addEventListener("keydown", e => {
   }
   if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
   // Native disclosure activation must not start playback instead.
-  if (e.code === "Space" && e.target.closest("summary")) return;
+  if (e.code === "Space" && e.target.closest("button, summary, [role=button]")) return;
   if (e.code === "Space") { e.preventDefault(); state.playing ? pause() : play(); }
   if (e.key === "ArrowRight") { e.preventDefault(); const nx = stepVisible(state.idx, 1); if (nx >= 0) goTo(nx); }
   if (e.key === "ArrowLeft") { e.preventDefault(); const pv = stepVisible(state.idx, -1); if (pv >= 0) goTo(pv); }
@@ -9940,10 +9962,713 @@ window.addEventListener("hashchange", () => {
     if (state.mode !== "epilogue") epilogue();
     return;
   }
+  if (openProgrammeFromLocation()) return;
   const ev = linkedEventFromLocation();
-  if (ev && (!curEvent || ev.i !== curEvent.i || state.mode !== "dwell")) openLinkedEvent(ev);
+  if (ev && (!curEvent || ev.i !== curEvent.i || state.mode !== "dwell" || progHere())) openLinkedEvent(ev);
   else if (retiredCaseNotice) showRetiredCaseNotice(retiredCaseNotice);
 });
+
+/* PROGRAMME_STOPS_PREVIEW_V1 (Colleague 1a, 2026-12-07). Preview only: inserted by build_preview.py into a copy of the
+   live reader, just before its boot block, so it runs inside the reader's own closure.
+
+   Root's rules (IPC-095, IPC-097, IPC-098):
+   - membership and anchors come from PROJECTION.json; date and region filters apply to the children first;
+   - a programme with one eligible child plays that child as its original stop;
+   - with two or more, autoplay and Earlier/Later step to ONE stop, placed at the last eligible child's own slot,
+     the same slot in both directions; the other children are skipped by stepping but keep their timeline dots;
+   - one beat per child in date order (reverse direction reverses the order only), 1.5 s a beat at normal speed,
+     18 s in all for beats (divided evenly past twelve children, none dropped), then a separate 2 s closing hold;
+   - each beat draws only the sign Root named for that child (SIGNS.json);
+   - a direct link, a timeline dot, the index or a chapter button opens the child's own full scene, as today.
+   The programme clock is the stop's own dwell clock, so pause, speed and direction follow the reader's controls. */
+const PROG_DATA = {"programmes":[{"id":"early-republic-latium","title":"Wars and land changes in early Republican Latium","caption":"War over towns and farmland in Latium brought conquest, colonies and contests over who would hold the land.","span":"c. 502–414 BCE","anchor":"gr-roman-bola-contested-land-taking-415-414::period:0","chapters":[{"stop_id":"gr-roman-pometia-destruction-503-495::period:0","date":"c. 502 or 495 BCE; competing annalistic notices, with defection reported in 503","display_span":[-502,-502],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"Livy reports leaders executed and city razed; c. 502 or 495 BCE notices may overlap","source_id":"b27_0ea869002d5773","event_digest":"af31f14fb05137b9e8c69c951d4dc9f1f28c3937d0ae04d8380f26ae553ce8c4"}},{"stop_id":"gr-roman-velitrae-conquest-colony-494-492::period:0","date":"494 and 492 BCE; initial settlement and reinforcement, possibly duplicated or telescoped","display_span":[-494,-492],"sign":{"type":"existing_place_marker","index":0,"name":"Velitrae / modern Velletri — conquest and settlement target","marker_digest":"61890e894e4325747f41c3f6793d41c7d4c253fa640a9d3548f179e3eac30825"}},{"stop_id":"gr-roman-antium-conquest-integrated-colony-468-467::period:0","date":"468-467 BCE","display_span":[-468,-467],"sign":{"type":"existing_place_marker","index":0,"name":"Antium / Anzio-Nettuno and adjacent partial allotment field","marker_digest":"cfed48d16e28ab7a4ef1ca3205c5ca5e8cb2e20c76cee7eb3d760a23ce15251c"}},{"stop_id":"gr-roman-ardea-taking-restitution-reorganization-446-442::period:0","date":"446-442 BCE","display_span":[-446,-442],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"446 BCE: disputed tract claimed for the Roman commonwealth","source_id":"b29_1fdf387b78b2f3","event_digest":"fafa61246802c3c9f56a2635878de749437e9093a03850045c2d4ba76309741c"}},{"stop_id":"gr-roman-fidenae-exile-land-reallocation-428::period:0","date":"428 BCE","display_span":[-428,-428],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Fidenae — representative ancient-site anchor","to":"Ostia / port district — representative land anchor for the reported destination","segment_digest":"b4f48aebad77f7392b550f9d6012d90646e2d1460382f30b277a64c5ef082e74"}},{"stop_id":"gr-roman-fidenae-conquest-enslavement-426::period:0","date":"426 BCE","display_span":[-426,-426],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"Reported assault, killing, surrender and plunder","source_id":"b30_8976f2f5c3083d","event_digest":"12769edbf22624d8c87121aec5297c8c66253cc29e03c336aed635e70767e52f"}},{"stop_id":"gr-roman-labici-colony-418-scope-control::period:0","date":"418 BCE","display_span":[-418,-418],"sign":{"type":"existing_place_marker","index":0,"name":"Labici area — site uncertain near Monte Compatri and Colonna","marker_digest":"97104d5514ae3c3f39e4d557d1ea7b9ed3f13c1c6c7676c80726e7456c8f4ce8"}},{"stop_id":"gr-roman-bola-contested-land-taking-415-414::period:0","date":"415-414 BCE","display_span":[-415,-414],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"415 BCE: Roman capture of Bola and territory","source_id":"b32_9c1e593a698d81","event_digest":"9b86cdd0111740ee63242d7efa840e47ad8e7eb48c8698944443353a69341ce7"}}]},{"id":"veii-pomptine-satricum","title":"Veii, the Pomptine plain and Satricum","caption":"The conquest of Veii, the division of the Pomptine plain and the struggles over Satricum reshaped landholding south and north of Rome.","span":"396–346 BCE","anchor":"gr-roman-satricum-roman-destruction-enslavement-346::period:0","chapters":[{"stop_id":"gr-roman-veii-conquest-allotment-incorporation-396-387::period:0","date":"396–387 BCE","display_span":[-396,-387],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"396 BCE: captured free inhabitants reported sold; destinations unknown","source_id":"b33_58a490d47bf2a0","event_digest":"4b198cdfb806139363f7f3133ead97046d1837a687d45ebdfb5c6521ae8249d7"}},{"stop_id":"gr-roman-circeii-latin-refoundation-393::period:0","date":"393 BCE","display_span":[-393,-393],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"393 BCE: recorded colony dispatch to Circeii","source_id":"b33_9c43b175998e93","event_digest":"8d7dac9174b25c7037fdf9b9ff4bd6b559e7ca63eb29c5b7d1598b1c292b3743"}},{"stop_id":"gr-roman-vitellia-aequian-capture-flight-393::period:0","date":"393 BCE","display_span":[-393,-393],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Vitellia — broad Aequian-Latin frontier anchor; exact site unknown","to":"Rome — destination named by Livy","segment_digest":"19bfc551ad1145371eb67b9996fac155f5f9b2da19b1b3779dc4b5668c8eb68a"}},{"stop_id":"gr-roman-bola-final-capture-destruction-389::period:0","date":"389 BCE","display_span":[-389,-389],"sign":{"type":"existing_place_marker","index":0,"name":"Bola — site uncertain in the Aequian-Latin frontier zone","marker_digest":"d4ad2922f95745538bf3c883574c32142711451e64993d124567cee5af8d3640"}},{"stop_id":"gr-roman-satricum-roman-conquest-colony-386-385::period:0","date":"386–385 BCE","display_span":[-386,-385],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"386 BCE: conquest and surrender","source_id":"b35_204f330763b38d","event_digest":"219182442c70b018c9ed4ffc1a63512db0731041dd11e8d92df5ef19adf06f49"}},{"stop_id":"gr-roman-pomptine-division-settlement-383-358::period:0","date":"383 and 358 BCE","display_span":[-383,-358],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"383 BCE: authorization to divide Pomptine land","source_id":"b35_204f330763b38d","event_digest":"4175b28644e8dd437529e7b34d15aea9a42a2844d2035d6d5202189a06e8ff99"}},{"stop_id":"prospective-gr-roman-nepet-colonial-transition-commissioned-383-alternative-373::period:0","date":"383 BCE commission; alternative foundation tradition 373 BCE","display_span":[-383,-383],"sign":{"type":"accepted_scene_event","index":0,"kind":"order","label":"383 BCE: three commissioners appointed for Nepet","source_id":"v7_nepet_livy","event_digest":"9fa9e301ebc45ce663d48c6a0a6cdde2c1fe46602c06670b36f81b56b1f18bd0"}},{"stop_id":"prospective-gr-roman-sutrium-colonial-transition-circa-383::period:0","date":"c. 383 BCE (competing earlier colony label)","display_span":[-383,-383],"sign":{"type":"accepted_scene_event","index":0,"kind":"order","label":"Conventionally c. 383 BCE: attributed foundation","source_id":"v7_sutrium_velleius","event_digest":"c5b67dad460e9c10018c3cb0e93cd6d0adc47760729b17b15dbdc161c8c18865"}},{"stop_id":"gr-roman-satricum-countercapture-382::period:0","date":"382 BCE","display_span":[-382,-382],"sign":{"type":"existing_place_marker","index":0,"name":"Satricum / Le Ferriere — settlement and control target","marker_digest":"db3191fb76ead59d5f372f7528d011f28db1ed046b9c116ba669b0890f136489"}},{"stop_id":"gr-roman-satricum-latin-burning-377::period:0","date":"377 BCE","display_span":[-377,-377],"sign":{"type":"existing_place_marker","index":0,"name":"Satricum / Le Ferriere — burned settlement anchor","marker_digest":"64bad9d20d6f4549da672478b346e699bc3189346ce6dc36ff67d2f02d80f83f"}},{"stop_id":"gr-roman-satricum-roman-destruction-enslavement-346::period:0","date":"346 BCE","display_span":[-346,-346],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Satricum / Le Ferriere — affected city and captive-route source","to":"Rome — attested triumph and custody endpoint; later sale destinations unknown","segment_digest":"ec106f9d68c938102e929c02c0035f6de2e9691608517438585010ff9f443e5e"}}]},{"id":"latin-war-and-early-colonies","title":"After the Latin War: land divisions and early colonies","caption":"Land allotments and new colonies mark Rome’s expansion during and after the Latin War.","span":"340–313 BCE","anchor":"gr-roman-saticula-capture-colony-316-313::period:0","chapters":[{"stop_id":"gr-roman-latin-war-viritane-distribution-340::period:0","date":"340 BCE","display_span":[-340,-340],"sign":{"type":"existing_place_marker","index":0,"name":"Latin and Privernian allotment zones — broad","marker_digest":"33020735990b1c0d725eb378d81448d38351bc71abfd96c88705a7e5281864fa"}},{"stop_id":"gr-roman-antium-338-colony-integration::period:0","date":"338 BCE","display_span":[-338,-338],"sign":{"type":"existing_place_marker","index":0,"name":"Antium / Anzio","marker_digest":"3d365b4e6b3d93ea1cdb0083f7610ab7e527903bc0013ba9e32c418cb7fc69e7"}},{"stop_id":"gr-roman-cales-ausonian-colony::period:0","date":"335–334 BCE","display_span":[-335,-334],"sign":{"type":"existing_place_marker","index":0,"name":"Cales / Calvi Risorta","marker_digest":"2e179c9ea7f4448478409d70f9a1b6566ec5f577e4ca04d3cf84938ce008cf69"}},{"stop_id":"gr-roman-tarracina-colony-329::period:0","date":"329 BCE","display_span":[-329,-329],"sign":{"type":"existing_place_marker","index":0,"name":"Tarracina / Terracina","marker_digest":"60295cd12093b7e86411bb6419eb6c03c8623537a9e3200c43c8d0fa0dfd3fd9"}},{"stop_id":"gr-roman-fregellae-contested-colony::period:0","date":"328 BCE","display_span":[-328,-328],"sign":{"type":"existing_place_marker","index":0,"name":"Fregellae — near Ceprano","marker_digest":"8914e4e2a3985c923d21765b1404a30018502dae3625459436ff9a904a75fc7b"}},{"stop_id":"gr-roman-saticula-capture-colony-316-313::period:0","date":"316–313 BCE","display_span":[-316,-313],"sign":{"type":"existing_place_marker","index":0,"name":"Saticula — approximate and disputed","marker_digest":"6e85a81dffaf46da4a5d7f61aff9d500ae7844359e07abdb6422184e796f1955"}}]},{"id":"samnite-war-and-central-italy","title":"Expansion during and after the Samnite wars","caption":"Rome and its allies extended their control through campaigns, colonies and land allotments in Italy.","span":"315–273 BCE","anchor":"gr-roman-cosa-vulci-land::period:0","chapters":[{"stop_id":"gr-roman-auruncian-destruction-colonial-reorganization-315-296::period:0","date":"315–296 BCE","display_span":[-315,-296],"sign":{"type":"existing_place_marker","index":0,"name":"Suessa Aurunca / Sessa Aurunca","marker_digest":"4d9dd5e09b282e5ed65c556b2051412c23353efbc1badda2f2ad46953134b8f6"}},{"stop_id":"gr-roman-sora-contested-colony-315-303::period:0","date":"315–303 BCE","display_span":[-315,-303],"sign":{"type":"existing_place_marker","index":0,"name":"Sora","marker_digest":"3f265da9b8d9653b72ed77855788c3b02703da0222d8863431c9e1f97d2a200e"}},{"stop_id":"gr-roman-luceria-314-destruction-colony::period:0","date":"314 BCE","display_span":[-314,-314],"sign":{"type":"existing_place_marker","index":0,"name":"Luceria / Lucera","marker_digest":"549ed21e22ea87befa7fb231808ea593f730b0642aa8a738f9cec71b0f0325dd"}},{"stop_id":"gr-roman-pontiae-volscian-colony-313::period:0","date":"313 BCE","display_span":[-313,-313],"sign":{"type":"existing_place_marker","index":0,"name":"Pontiae / Ponza","marker_digest":"ae7cfa5cd71c4d8bd5380c6e6c7f34b04ee0b8d212e98bc3137685733df4dd22"}},{"stop_id":"gr-roman-interamna-lirenas-colony-312::period:0","date":"312 BCE","display_span":[-312,-312],"sign":{"type":"existing_place_marker","index":0,"name":"Interamna Lirenas","marker_digest":"83a473326f1197413b5bcc95475a378d63f02819ffe050a60cc7ad7d0c46ee08"}},{"stop_id":"gr-roman-narnia-nequinum-capture-colony-300-299::period:0","date":"300–299 BCE","display_span":[-300,-299],"sign":{"type":"existing_place_marker","index":0,"name":"Narnia / Narni","marker_digest":"e2360d03382847abd69a917dc2dc5d17ffe413b48d6e4f0b67fb53d0849c01f4"}},{"stop_id":"gr-roman-venusia-291-conquest-colony::period:0","date":"291 BCE","display_span":[-291,-291],"sign":{"type":"existing_place_marker","index":0,"name":"Venusia / Venosa","marker_digest":"720d2e28f8b5d1b82b236664f7dfcd0d4f16942651df1adc83d4b3a9dbbe73aa"}},{"stop_id":"gr-roman-curius-sabine-allotment-290::period:0","date":"290 BCE","display_span":[-290,-290],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"Conquest-linked ordinary soldiers’ allotments; date and scale disputed","source_id":"b16_83957b0ecf35d4","event_digest":"9df37c125eae433a88a8628f3a67990d07d41b67c5f8a7c118a354e7cce3b995"}},{"stop_id":"gr-roman-hadria-praetuttian-land-colony-290-286::period:0","date":"290–286 BCE","display_span":[-290,-286],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"Conquest-linked coastal land absorption; legal process disputed","source_id":"b16_7ac5070d630def","event_digest":"920200d0594cbbcc281e30d5bb1c2581141f4067feec6cac31a9b3daf863f7c2"}},{"stop_id":"gr-roman-senones-expulsion-sena::period:0","date":"284–283 BCE","display_span":[-284,-283],"sign":{"type":"existing_place_marker","index":0,"name":"Sena Gallica / Senigallia","marker_digest":"3a654775a5c26092154782b3db84f3ed4effe12f9b213e4c3174568679676a10"}},{"stop_id":"gr-roman-cosa-vulci-land::period:0","date":"280–273 BCE","display_span":[-280,-273],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"280 BCE antecedent: Vulci defeated and territory taken","source_id":"b16_e71ec5fc80fcf4","event_digest":"70bd4483d253deeef31109216d2e136b44d94188d62ce51eb0a70c9f150154d7"}}]},{"id":"mid-republic-colonies-and-removals","title":"Colonies and removals in third-century Italy","caption":"Rome founded colonies, forcibly moved Picentines and divided land in Ager Gallicus.","span":"275–232 BCE","anchor":"gr-roman-ager-gallicus-lex-flaminia-232::period:0","chapters":[{"stop_id":"gr-roman-beneventum-samnite-colony::period:0","date":"275–268 BCE","display_span":[-275,-268],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"268 BCE: Latin colony at existing Samnite city","source_id":"b16_c76547af9a5658","event_digest":"0ecc57cf72284ce9262e06d1e6cb2db2bc558a299962739e5750d2dc9769feff"}},{"stop_id":"gr-roman-paestum-integrated-colony::period:0","date":"273 BCE","display_span":[-273,-273],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"273 BCE: Latin colonial settlement within an existing community","source_id":"b16_c76547af9a5658","event_digest":"3805bf362efd4465607b3e7af989761288d2b34c30d9ee41285aef07de015289"}},{"stop_id":"gr-roman-ariminum-integrated-colony::period:0","date":"268 BCE","display_span":[-268,-268],"sign":{"type":"existing_place_marker","index":0,"name":"Ariminum / Rimini","marker_digest":"4ace7745469917885680ea2278554a359c04007d5a74002aefc1acd041f1b56b"}},{"stop_id":"gr-roman-picentes-paestum::period:0","date":"268 BCE","display_span":[-268,-268],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Adriatic Picentine homeland — broad","to":"Picentia in the Paestan Gulf region","segment_digest":"1d0ccd9611c046e6408490c90740f2b0d434625cc32fb156bb7ad7b916cda6d5"}},{"stop_id":"gr-roman-brundisium-capture-colony-267-244::period:0","date":"267–244 BCE","display_span":[-267,-244],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"About 267 or 266 BCE: Roman occupation/conquest","source_id":"b16_0933778d959e48","event_digest":"e434a7af95140752dfbb56662e07c00a1a17568dede1d7edd6aede977629a236"}},{"stop_id":"gr-roman-aesernia-samnite-land::period:0","date":"263 BCE","display_span":[-263,-263],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"263 BCE: Latin colony founded in conquered Samnite territory","source_id":"b16_c76547af9a5658","event_digest":"1c6980b2d3a0f02cab4318b5387ee2e498acf3845b4ef4f11c0203041748d160"}},{"stop_id":"gr-roman-spoletium-colony-land-allotment-241::period:0","date":"241 BCE","display_span":[-241,-241],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"241 BCE: Latin colonial settlement at an earlier Umbrian center","source_id":"b16_5742379434b9c7","event_digest":"207145f0fa61105c735f31a99c0eddc032ae653a5404c1ff28799e83d5aed326"}},{"stop_id":"gr-roman-ager-gallicus-lex-flaminia-232::period:0","date":"232 BCE","display_span":[-232,-232],"sign":{"type":"existing_place_marker","index":0,"name":"Ager Gallicus — regional allotment zone","marker_digest":"44dd7b13e34b28bcd03285d327b5f4485d7b98c41c6ed52e94aa1def82677de9"}}]},{"id":"hannibalic-war-and-aftermath","title":"The Hannibalic War and its aftermath in Italy","caption":"The war with Hannibal and its aftermath brought new and reinforced colonies, confiscation at Capua and land for veterans.","span":"218–190 BCE","anchor":"gr-roman-campanian-coastal-colonies-197-194::period:0","chapters":[{"stop_id":"gr-roman-cremona-placentia-twin-colonies::period:0","date":"218–190 BCE","display_span":[-218,-190],"sign":{"type":"existing_place_marker","index":0,"name":"Cremona","marker_digest":"d9d30db5973df6f70de46733737cc5c370f0a5656080aba6843863cb0ec771bc"}},{"stop_id":"gr-roman-capua-punishment-confiscation-dispersal-211-210::period:0","date":"211–210 BCE","display_span":[-211,-210],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Capua and confiscated Capuan territory","to":"Assigned region across the Tiber — broad","segment_digest":"dce12b21548e843f7f9d1dec542bc98403d939f2f950005a789fe32932ca719a"}},{"stop_id":"gr-roman-scipio-veteran-allotments-samnium-apulia-201-200::period:0","date":"201–200 BCE","display_span":[-201,-200],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"201–200 BCE: veteran allotments in Samnium","source_id":"b16_13ecb95d09e23f","event_digest":"1956252546e05501855a0d59f0b93811a20f4af042bff94be7ba82a5990c9105"}},{"stop_id":"gr-roman-campanian-coastal-colonies-197-194::period:0","date":"197–194 BCE","display_span":[-197,-194],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"194 BCE: citizen colony at Volturnum / Castel Volturno","source_id":"b16_9e4e8a381cf5f0","event_digest":"4c62d21da4877871d5f4822ae059ed15ab1c37eabb1c0bf0dded213cef4375c1"}}]},{"id":"republican-colony-waves","title":"Roman and Latin colony foundations, 194–181 BCE","caption":"Rome founded or reinforced colonies across Italy and removed some groups from land it sought to control.","span":"194–181 BCE","anchor":"gr-roman-graviscae-tarquinian-land-colony-181::period:0","chapters":[{"stop_id":"gr-roman-buxentum-pyxus-colony-194-186::period:0","date":"194–186 BCE","display_span":[-194,-186],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"194 BCE: Roman citizen colony founded at Greek Pyxus","source_id":"b17_38d62a31e3590e","event_digest":"e4b9af407e62320c1bd7180c2dd459c02a3bae2f10366aa3967625c348b4391a"}},{"stop_id":"gr-roman-croton-greek-city-colony-194::period:0","date":"194 BCE","display_span":[-194,-194],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"194 BCE: citizen colony enters a city still held by Greeks","source_id":"b16_9e4e8a381cf5f0","event_digest":"3668679b7c01cce515d9bab2fe3d51fb7836fe713402f26afb8c9d80ef3c9b88"}},{"stop_id":"gr-roman-tempsa-bruttian-land-colony-194::period:0","date":"194 BCE","display_span":[-194,-194],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"194 BCE: colony on named Bruttian source land","source_id":"b16_9e4e8a381cf5f0","event_digest":"a476ef326080da64c56fffd387f92f568339a9e59631d503397c1f70f7cc656c"}},{"stop_id":"prospective-sipontum-colony-on-former-arpian-land-194-bce::period:0","date":"194 BCE","display_span":[-194,-194],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"194 BCE: citizen colonists settle; origin unrecorded here","source_id":"b16_d570a99e454907","event_digest":"c66117386d43be9554e00351ef6308bc4675937101fca4bb925ad9d49bcfcab8"}},{"stop_id":"gr-roman-copia-thurii-land-allotment-193::period:0","date":"193 BCE","display_span":[-193,-193],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"193 BCE: allotments made; one third reserved for later colonists","source_id":"b17_4b5c692d219517","event_digest":"01c85eb1d498f6a2d3f92b4375f6a68ca63f5149825e2abcd5f272d12fe503f8"}},{"stop_id":"gr-roman-vibo-valentia-bruttian-land-colony-192::period:0","date":"192 BCE","display_span":[-192,-192],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"192 BCE: Latin colonists settled; Livy’s composition is attributed","source_id":"b17_5d3656ea4cf019","event_digest":"96502cabfd7c9a0bdfd3d8b73ff7a3fcf25733d13335e9ea17c46677b7362c7c"}},{"stop_id":"gr-roman-bononia-boii-land::period:0","date":"191–189 BCE","display_span":[-191,-189],"sign":{"type":"existing_place_marker","index":0,"name":"Bononia / Bologna","marker_digest":"d89c362f5a04900ab89241129dacf7c5c784794a5e461ec68d433eebac938624"}},{"stop_id":"gr-roman-friniates-lowland-transfer::period:0","date":"187 BCE","display_span":[-187,-187],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Friniate Apennine country — approximate","to":"Assigned lowland area — precise site unknown","segment_digest":"74b3111007b76e1307a32d67bf45a630419995837f80ed109856ee9c1996e2a3"}},{"stop_id":"gr-roman-transalpine-gauls-aquileia::period:0","date":"186–181 BCE","display_span":[-186,-181],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Gallic settlement near future Aquileia — exact site unknown","to":"Beyond the Alps — broad return region","segment_digest":"6c6a626e479da9ba52741aecfae2ae86e237f352d08d206b2f9c684af045ce4e"}},{"stop_id":"gr-roman-pisaurum-ager-gallicus-colony-184::period:0","date":"184 BCE","display_span":[-184,-184],"sign":{"type":"existing_place_marker","index":0,"name":"Pisaurum / Pesaro","marker_digest":"f80f5d7f3877b4a6abe59c6d6acb4e58423ae901b32b6c58d6a7fc24d24d2d05"}},{"stop_id":"gr-roman-potentia-picene-land-colony-184::period:0","date":"184 BCE","display_span":[-184,-184],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"184 BCE: colony founded and six-iugera allotments recorded","source_id":"b17_c5620a26e775f9","event_digest":"be4a0cf2483d1aa4057d29c8e30d594804c74cef618734c10cb4923c280249dd"}},{"stop_id":"gr-roman-mutina-parma-boii-land::period:0","date":"183 BCE","display_span":[-183,-183],"sign":{"type":"existing_place_marker","index":0,"name":"Mutina / Modena","marker_digest":"1d8fe847e5515d9f43eb30b75a0612a244df466eeebb41e59a926cd25aa0b260"}},{"stop_id":"gr-roman-saturnia-caletran-land-colony-183::period:0","date":"183 BCE","display_span":[-183,-183],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"183 BCE: colonial settlement at the older Etruscan center","source_id":"b17_98d3992f427abf","event_digest":"5935cafec8aa67a85697fdb0fed39dda8316d824d50b2d2681b4c650f8f51ad8"}},{"stop_id":"gr-roman-graviscae-tarquinian-land-colony-181::period:0","date":"181 BCE","display_span":[-181,-181],"sign":{"type":"accepted_scene_event","index":2,"kind":"arrival_unrecorded","label":"181 BCE: colony settlement with five-iugera allotments","source_id":"b17_0f4f82a4d9ef38","event_digest":"5235438e90bb529704a7e60beffb517ddba77a8487cd9abe4e0340ecacad9352"}}]},{"id":"liguria-carthage-and-alpine-expansion","title":"Ligurian removals, Carthage and Alpine expansion","caption":"Roman campaigns and land policies reached Liguria, the Alpine foothills and Carthage.","span":"180–100 BCE","anchor":"gr-roman-salassian-land-eporedia::period:0","chapters":[{"stop_id":"ancient-roman-apuan-ligures-resettlement::period:0","date":"180–177 BCE","display_span":[-180,-177],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Apuan Ligurian Magra and Vara valleys","to":"Public land near Beneventum in Samnium","segment_digest":"119f1ae5e5d47e4e75e5dc0c9dbe593ddb2ccef449dff842a575342735357065"}},{"stop_id":"gr-roman-q-fulvius-ligures-lowlands::period:0","date":"180–179 BCE","display_span":[-180,-179],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Unnamed Ligurian mountain district — approximate","to":"Assigned Ligurian lowland area — precise site unknown","segment_digest":"0872372c6943f61cb21ead5231727b1bfa7a7e709e1b7c1337dc027bd4097e33"}},{"stop_id":"gr-roman-ager-ligustinus-gallicus-allotment-173::period:0","date":"173 BCE","display_span":[-173,-173],"sign":{"type":"existing_place_marker","index":0,"name":"Unlocated Ligustine and Gallic tract — regional marker only","marker_digest":"528e511252fdf5c968a7aa0c091908ff42091bf42bb9184a4c8426f5a3d30fb2"}},{"stop_id":"gr-roman-carthage-destruction-enslavement-land-seizure-149-146::period:0","date":"149–146 BCE; siege through destruction and territorial settlement","display_span":[-149,-146],"sign":{"type":"accepted_scene_event","index":2,"kind":"in_place_loss","label":"City destroyed; residence and rebuilding restricted","source_id":"b42_appian_punic_27_29c62463b3","event_digest":"9a1bc25311782e9cfd15c223a97765fff650f02ef2353f05728d3b46c71914e9"}},{"stop_id":"gr-roman-salassian-land-eporedia::period:0","date":"143–100 BCE","display_span":[-143,-100],"sign":{"type":"existing_place_marker","index":0,"name":"Salassian plain and Dora Baltea corridor","marker_digest":"fa154248719e0714cd97e19777e42608855563be8202a4223953c2ac070552cf"}}]},{"id":"gracchan-and-marian-land-programmes","title":"Gracchan and Marian land programmes and their setting","caption":"Land commissions and colonies redistributed land in Italy and overseas in the years of the Gracchi and Marius.","span":"132–103 BCE","anchor":"gr-roman-marian-africa-veteran-allotment-program-103-100::period:0","chapters":[{"stop_id":"gr-roman-gracchan-ager-gallicus-picenum-allotment-132::period:0","date":"132 BCE","display_span":[-132,-132],"sign":{"type":"existing_place_marker","index":0,"name":"Between Pisaurum and Fanum","marker_digest":"777d368fbcd88a98e33414c44c52aeefc014856e4a76825c41ead4e4ca304d3b"}},{"stop_id":"gr-roman-gracchan-vallo-diano-lucania-allotment-132-130::period:0","date":"132–130 BCE","display_span":[-132,-130],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"131 BCE: Atina cardo and decumanus survey evidence","source_id":"b17_87f27d58128945","event_digest":"5c605e16c5730462dce126a588eaa24b5cf942103077893415fe9dcce35d39d4"}},{"stop_id":"gr-roman-gracchan-northern-campania-land-division-131::period:0","date":"131 BCE","display_span":[-131,-131],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"131 BCE: local survey, adjudication and land division","source_id":"b17_1df8fc82f0371c","event_digest":"6a9e103077df75ab1e7db76c64e1aaa7bb13930fa9b4d36bcb51ce195a27b783"}},{"stop_id":"gr-roman-gracchan-hirpinian-land-adjudication-130-123::period:0","date":"130–123 BCE","display_span":[-130,-123],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"About 130–129 BCE: land claims adjudicated and boundaries determined","source_id":"b17_a42e71dc2def00","event_digest":"f49f4950a19b28e51144945380032975a4327a73917f840726bc5812b82adcd3"}},{"stop_id":"gr-roman-gracchan-northern-apulia-allotment-130::period:0","date":"130 BCE","display_span":[-130,-130],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"About 130 BCE: bounded land-division implementation","source_id":"b17_f579b09618d6e3","event_digest":"7d126f8146049cb34d9bbb007577b8489349db99aeafeea7cbe691d2490c0e25"}},{"stop_id":"gr-roman-fregellae-destruction-fabrateria::period:0","date":"125–124 BCE","display_span":[-125,-124],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"125 BCE: sack, deliberate destruction and urban residence loss","source_id":"b17_e673c2f186510a","event_digest":"defc1705642aa3234a11682f6342747aca6b32a8dd60831e4da5735c53f9b2eb"}},{"stop_id":"gr-roman-junonia-carthage-land-allotment-123-111::period:0","date":"123/122–111 BCE; the program's start year is uncertain","display_span":[-123,-111],"sign":{"type":"existing_place_marker","index":0,"name":"Carthage — representative ancient-city cue","marker_digest":"c5af982cd27390c1b2e08a8d617fc8a026d78ee17389892dee434f7c1803e05c"}},{"stop_id":"gr-roman-scolacium-minervia-gracchan-colony-123-122::period:0","date":"123–122 BCE","display_span":[-123,-122],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"123–122 BCE: actual colonial settlement at Greek Skylletion","source_id":"b17_51baedc30b4d15","event_digest":"c45b8d021ab59e760be42f5f9218001f4dd689ab89873ee74fdc8aed851006e7"}},{"stop_id":"gr-roman-tarentum-neptunia-gracchan-colony-123-122::period:0","date":"123–122 BCE","display_span":[-123,-122],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"123–122 BCE: colonists settled at the edge of the Greek city","source_id":"b17_657b08dec60c1c","event_digest":"3e44d88f3eb18c9b4a8f3b40ce7f017ce5e6a2d3130372e935774c611af44b3e"}},{"stop_id":"gr-roman-narbo-martius-colony-volcae-land-118::period:0","date":"118 BCE","display_span":[-118,-118],"sign":{"type":"existing_movement_segment","index":0,"kind":"movement","from":"Italian peninsula — broad civilian origin","to":"Narbo Martius / Narbonne","segment_digest":"a810b7a320d9e74b40e5f5643436b96f4b4a9152acd699e6236494468faadc2a"}},{"stop_id":"gr-roman-marian-africa-veteran-allotment-program-103-100::period:0","date":"103 BCE; later site claims do not extend the event to 100 BCE","display_span":[-103,-103],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"103 BCE: reported African land-allotment law; local implementation disputed","source_id":"b42_phillips_569a73d2d0","event_digest":"df0950c421a3187f3b3057dc334c1c9e2e990ef17fda03b9d901605d4ccf169a"}}]},{"id":"sullan-war-and-confiscations","title":"The Sullan civil war and confiscations","caption":"Sulla’s civil war and victory brought attacks on towns, confiscations and proscriptions.","span":"82–81 BCE","anchor":"gr-roman-sulla-proscriptions-82-81::period:0","chapters":[{"stop_id":"gr-roman-sulla-alban-hills-veteran-occupation::period:0","date":"after late 82 BCE; exact implementation and duration unknown","display_span":[-82,-82],"sign":{"type":"accepted_scene_event","index":0,"kind":"order","label":"Late report: Bovillae veteran soldiers hold lots by appropriation","source_id":"b43_campbell_8099a9b224","event_digest":"d791b32b4138e1a0c9d83c5e98d52fe538e4e25e998593d0505ff267eec8e07a"}},{"stop_id":"gr-roman-sulla-arretium-82-60::period:0","date":"After late 82 BCE; colonists attested by 63 BCE, unresolved land recorded in 60 BCE","display_span":[-82,-82],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"After late 82 BCE: land made public; division incomplete","source_id":"b44_cicero_atticus_06bd4cf4bf","event_digest":"1351fe5dc37f149bdf857b00333ab1881fed599bddccf6225d194fa5bb4fb538"}},{"stop_id":"gr-roman-sulla-neapolis-massacre-82::period:0","date":"82 BCE; exact date unknown","display_span":[-82,-82],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"Appian: extensive killing and trireme seizure; totals unknown","source_id":"b44_appian_44f9258261","event_digest":"99ea3be1f3e5e65c1b6c4d85e00bd91b2d5b5bea49ddabd66e355431e3c0d071"}},{"stop_id":"gr-roman-sulla-norba-destruction-82::period:0","date":"82/81 BCE; exact year uncertain","display_span":[-82,-82],"sign":{"type":"existing_place_marker","index":0,"name":"Norba — treacherous entry, resident self-destruction, fire, and ancient-site abandonment","marker_digest":"dbf1c9758e20b0fb30840d5eccf071475a1f7d47f9bc55e662dbef43f0f3a5fb"}},{"stop_id":"gr-roman-sulla-praeneste-82-80::period:0","date":"82 BCE; veteran colony established afterward, exact date unknown","display_span":[-82,-82],"sign":{"type":"existing_place_marker","index":0,"name":"Praeneste / Palestrina — surrender, group-specific killing, confiscated holdings, and veteran colony","marker_digest":"873ef6a2a623d4571bc8c316c7f99a218e26e5f8d2c68294f6d9979735197368"}},{"stop_id":"gr-roman-sulla-proscriptions-82-81::period:0","date":"82–81 BCE; 1 June 81 is the best-attested legal cutoff, not a universal end","display_span":[-82,-81],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"82–81 BCE: proscription lists, rewards and concealment penalties","source_id":"b46_appian_44f9258261","event_digest":"7f8b4887f8f692843d34ebfe2e4e29410dbf712fef1c9a1cf237071abf1be8f0"}}]},{"id":"sullan-veteran-settlements","title":"Sullan veteran settlements and land claims","caption":"Plans to settle Sulla’s veterans brought claims against existing landholders, including at Pompeii and Volaterrae.","span":"c. 82–45 BCE","anchor":"gr-roman-sulla-volaterrae-82-45::period:0","chapters":[{"stop_id":"gr-roman-sulla-pompeii-80::period:0","date":"80–62 BCE","display_span":[-80,-62],"sign":{"type":"accepted_scene_event","index":1,"kind":"arrival_unrecorded","label":"80 BCE: veteran colonists settled within the existing community","source_id":"b17_8d5e109494f916","event_digest":"dfac2604657d232b0aec0e6759e9ba01c26825cd469ca77525c97bcad77628e8"}},{"stop_id":"prospective-gr-roman-sulla-nola-veteran-allotment-81-78-bce::period:0","date":"c. 81–78 BCE; colony attested c. 80–70 BCE","display_span":[-80,-80],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"Late Liber report: land assigned to a military recipient","source_id":"b47_nola_liber_94c750ee23","event_digest":"602c7aa73864f6db8a847457f6b94f6d46ac8d87312c778f9974ff97c877037a"}},{"stop_id":"prospective-gr-roman-sulla-suessula-veteran-foundation-81-78-bce::period:0","date":"Sullan period, probably c. 82–78 BCE; exact year unknown","display_span":[-80,-80],"sign":{"type":"accepted_scene_event","index":1,"kind":"order","label":"Late Liber report: land assigned to veterans under Sullan limits","source_id":"b47_sue_liber_489cc9e3af","event_digest":"b601c9cd6ba91d0fefce3670aea63d760ecf4995d7a288985b443b893ccabe64"}},{"stop_id":"gr-roman-sulla-volaterrae-82-45::period:0","date":"Surrender c. 79 BCE; the Sullan measure's exact year is uncertain; title remained contested through 46/45 BCE","display_span":[-79,-45],"sign":{"type":"accepted_scene_event","index":1,"kind":"title_change","label":"title made public; division not completed","source_id":"b47_vol_atticus_c813e1934d","event_digest":"0691b7d9e22ed6e2c7561393e046db4b1a5a36925fc894429213ecc9a677a562"}}]},{"id":"late-republic-and-augustan-settlements","title":"Late Republican and Augustan settlements","caption":"One chapter follows veteran settlements across the late Republic and early Empire. The other follows the conquest of the Salassi and the founding of Augusta Praetoria.","span":"49 BCE–100 CE","anchor":"gr-roman-salassi-enslavement-augusta-praetoria-25::period:0","chapters":[{"stop_id":"med-roman-caesarian-augustan-veteran-colonies::period:0","date":"49 BCE–100 CE","display_span":[-49,100],"sign":{"type":"existing_place_marker","index":0,"name":"Emerita Augusta (Mérida)","marker_digest":"7ac21d8059c127c0f7f3ff0dbe89d0f1ebf46ce51aaa84f8f04bafe422d4b6a0"}},{"stop_id":"gr-roman-salassi-enslavement-augusta-praetoria-25::period:0","date":"25–24 BCE","display_span":[-25,-24],"sign":{"type":"existing_movement_segment","index":0,"kind":"forced","from":"Salassian communities in the Aosta valley","to":"Eporedia / Ivrea","segment_digest":"e3446da5b2d7c4c8b1cdba97ca9712578f7830b8c47ab7d000c46927e6ed8ee6"}}]},{"id":"mongol-city-campaign-1220-1222","title":"Mongol attacks and removals in Central Asia","caption":"Mongol campaigns struck cities in Central Asia and Khorasan. Some chapters follow captives and artisans beyond the first attacks.","span":"1220–c. 1240 CE","anchor":"medieval-mongol-urgench-destruction-and-artisan-removal::period:0","chapters":[{"stop_id":"medieval-mongol-bukhara-capture-dispersal-levy::period:0","date":"February–March 1220","display_span":[1220,1220],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"Property seizure, expulsion and violence; fates differ","source_id":"v7_bukhara_jackson_2017","event_digest":"a11273b3b0e33f59352fadd701d1eede9d1ab24cb3eaa4d6ade9f049942a90bd"}},{"stop_id":"medieval-mongol-samarkand-artisan-and-youth-removals::period:0","date":"1220–c. 1223 CE","display_span":[1220,1223],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"1220: forced assembly, plunder and killing; residents had different fates","source_id":"v7_samarkand_juvaini_boyle","event_digest":"887968515aefa459f5c69ac9616212ca762df2fa085c4e84be763b60254f09dd"}},{"stop_id":"medieval-mongol-balkh-punitive-destruction::period:0","date":"Around 1221 (date and sequence disputed)","display_span":[1221,1221],"sign":{"type":"pending_act_panel","preview_sign":"existing_screen_frame_beat","need":"Destruction panel for Balkh needs a bound act record."}},{"stop_id":"medieval-mongol-bamiyan-retaliatory-destruction::period:0","date":"1221–1222","display_span":[1221,1222],"sign":{"type":"pending_act_panel","preview_sign":"existing_screen_frame_beat","need":"Destruction panel for Bamiyan needs a bound act record. The earlier demonstration uses placeholder copy."}},{"stop_id":"medieval-mongol-herat-rebellion-punitive-destruction::period:0","date":"1221–1222 CE","display_span":[1221,1222],"sign":{"type":"pending_act_panel","preview_sign":"existing_screen_frame_beat","need":"Use the fire act after prototype 7 review. The passage is in IPC-096."}},{"stop_id":"medieval-mongol-herat-weavers-beshbaliq-return::period:0","date":"1221–c. 1240 CE","display_span":[1221,1240],"sign":{"type":"accepted_scene_event","index":1,"kind":"transfer","label":"1221 · removal","source_id":"v7_herat_jackson","event_digest":"1f0bbdab9bdcea6f291588ee1fc86685d49fd255da6feddc708c70a49790bc6b"}},{"stop_id":"medieval-mongol-merv-selective-captivity-and-depopulation::period:0","date":"1221–1222","display_span":[1221,1222],"sign":{"type":"existing_place_marker","index":0,"name":"Bukhara — historic centre reference","marker_digest":"7dab83fb4fdddf2750cc6df073538bf49fed9287ddd93b03504c2ac5b033cb79"}},{"stop_id":"medieval-mongol-nishapur-massacre-and-artisan-removal::period:0","date":"April 1221 CE","display_span":[1221,1221],"sign":{"type":"accepted_scene_event","index":1,"kind":"in_place_loss","label":"April 1221 · killing and destruction of homes","source_id":"v7_nishapur_juvaini","event_digest":"cfd0b1c4efa036b11c348ebf32a41e38ca4dadbf2c696d6807183851e66e162c"}},{"stop_id":"medieval-mongol-urgench-destruction-and-artisan-removal::period:0","date":"1221–before 1232 CE","display_span":[1221,1232],"sign":{"type":"pending_act_panel","preview_sign":"existing_screen_frame_beat","need":"Destruction or removal panel for Urgench needs a bound act record."}}]},{"id":"ashurnasirpal-northern-campaigns","title":"Ashurnasirpal II's northern campaigns","caption":"Ashurnasirpal II’s inscriptions recount campaigns against communities to the north and east of Assyria.","span":"883–881 BCE, estimated","anchor":"early-neo-assyrian-ashurnasirpal-zamua-881::period:0","chapters":[{"stop_id":"early-neo-assyrian-ashurnasirpal-nipur-pasate::period:0","date":"882/883 BCE; chronology disputed","display_span":[-883,-882],"sign":{"type":"existing_place_marker","index":0,"name":"Atkun, Ushhu, and Pilazi — approximate Nipur-Pasate campaign zone","marker_digest":"4523bf30cbe3a5ddf0d664b35f66eb4c7c53f56bd7cf31d7f4576b7af3ec8b5c"}},{"stop_id":"early-neo-assyrian-ashurnasirpal-tumme-habhu::period:0","date":"882/883 BCE; chronology disputed","display_span":[-883,-882],"sign":{"type":"existing_place_marker","index":0,"name":"Nimme/Tummu and Habruri — approximate campaign cluster","marker_digest":"21235806051b251761fa70060be74a587a91ecee708e00aeee308813873dd147"}},{"stop_id":"early-neo-assyrian-ashurnasirpal-upper-tigris-nirbu-882::period:0","date":"882 BCE","display_span":[-882,-882],"sign":{"type":"existing_movement_segment","index":1,"kind":"movement","from":"Subria — broad source region for Assyrian famine returnees","to":"Tushha — Assyrian returnee settlement and administrative center","segment_digest":"ac3902a95b2f0390ae3250348ccefc97de31ec3ca391bf6a27ac3c966e2eae74"}},{"stop_id":"early-neo-assyrian-ashurnasirpal-zamua-881::period:0","date":"881 BCE","display_span":[-881,-881],"sign":{"type":"existing_place_marker","index":0,"name":"Zamua — broad 881 BCE campaign region","marker_digest":"963262befcc603ca232d2979376b0f2fedb31fbcd6b4c43db0c1c2dd721bb6ae"}}]}]};
+const PROG = { active: false, cur: null, run: null, stepped: null, flags: [], visits: [], cacheKey: null, cache: new Map(), log: [] };
+const progByStop = new Map();
+PROG_DATA.programmes.forEach(p => {
+  p.chapters.forEach(ch => {
+    ch.ev = EVENTS.find(e => e.stopId === ch.stop_id) || null;
+    if (!ch.ev) PROG.flags.push({ stop_id: ch.stop_id, flag: "stop id not in this reader" });
+    else progByStop.set(ch.stop_id, { p, ch });
+  });
+  p.chapters = p.chapters.filter(ch => ch.ev).sort((a, b) => a.ev.i - b.ev.i);
+});
+// the eligible children of a stop's programme under the current filters, or null when the stop is not grouped now
+function progOf(ev) {
+  const rec = ev && progByStop.get(ev.stopId);
+  if (!rec) return null;
+  const key = state.filterVersion + "|" + state.showDeep + "|" + JSON.stringify(state.nativeDateRange || null);
+  if (PROG.cacheKey !== key) { PROG.cacheKey = key; PROG.cache.clear(); }
+  if (!PROG.cache.has(rec.p.id)) {
+    const el = rec.p.chapters.filter(ch => eventVisible(ch.ev));
+    PROG.cache.set(rec.p.id, el.length >= 2 ? { p: rec.p, el, anchor: el[el.length - 1].ev } : null);
+  }
+  return PROG.cache.get(rec.p.id);
+}
+const progSkipped = ev => { const g = progOf(ev); return !!g && g.anchor !== ev; };
+const progStops = () => visibleEvents().filter(ev => !progSkipped(ev));
+const progHere = () => PROG.active && PROG.cur && curEvent === PROG.cur.anchor;
+function progSpan(g) {
+  if (g.el.length === g.p.chapters.length) return g.p.span;
+  const lo = Math.min(...g.el.map(ch => ch.display_span[0])), hi = Math.max(...g.el.map(ch => ch.display_span[1]));
+  return lo === hi ? fmtYear(lo) : fmtYear(lo) + "–" + fmtYear(hi);
+}
+
+/* ---------- stepping and counts ---------- */
+stepVisible = function (from, dir) {
+  let i = from + dir;
+  while (i >= 0 && i < EVENTS.length) {
+    const ev = EVENTS[i];
+    if (eventVisible(ev) && !progSkipped(ev)) {
+      // a goTo in the same turn as this step is a step (Earlier, Later, arrow keys), not a direct visit
+      PROG.stepped = i; queueMicrotask(() => { if (PROG.stepped === i) PROG.stepped = null; });
+      return i;
+    }
+    i += dir;
+  }
+  return -1;
+};
+firstVisibleIdx = function () { return stepVisible(-1, 1); };
+playbackOrdinal = function (ev) {
+  const stops = progStops(), g = progOf(ev), key = g ? g.anchor : ev, o = stops.findIndex(x => x.i === key.i);
+  return o < 0 ? 0 : state.direction < 0 ? stops.length - o : o + 1;
+};
+playbackCount = function (ev) {
+  return `${playbackOrdinal(ev)} / ${progStops().length}${hasRegionFilters() ? " filtered" : ""} · ${playbackDirectionLabel()}`;
+};
+const progUpdateNeedle = updateNeedle;
+updateNeedle = function () {
+  progUpdateNeedle();
+  const n = progStops().length, ordinal = curEvent ? playbackOrdinal(curEvent) : 0;
+  $("timeline-progress").textContent = (ordinal ? `Stop ${ordinal} of ${n}` : n ? "All stops" : "No matching stops")
+    + ` · ${playbackDirectionLabel()}` + (separateTimelineStops ? " · chronological order" : " · by date");
+  const members = progHere() ? new Set(PROG.cur.el.map(ch => ch.ev.i)) : null;
+  tlTrack.querySelectorAll(".tl-dot").forEach(d => d.classList.toggle("prog-member", !!members && members.has(+d.dataset.i)));
+};
+
+/* ---------- which arrivals are programme stops ---------- */
+// The programme's frame: the places its children's signs are about, with room around them. It is never tighter than
+// the tightest child's own reading frame and never wider than all the children's frames together.
+function progView(g) {
+  const boxes = g.el.map(ch => progCaptionView(ch.ev.c)).filter(v => v && v.every(Number.isFinite));
+  const minx = Math.min(...boxes.map(v => v[0] - v[2] / 2)), maxx = Math.max(...boxes.map(v => v[0] + v[2] / 2));
+  const miny = Math.min(...boxes.map(v => v[1] - v[2] * ASPECT / 2)), maxy = Math.max(...boxes.map(v => v[1] + v[2] * ASPECT / 2));
+  const union = [(minx + maxx) / 2, (miny + maxy) / 2, Math.min(WORLD_W, Math.max(maxx - minx, (maxy - miny) / ASPECT) * 1.04)];
+  const lon0 = g.anchor.c.lon0;
+  const pts = g.el.map(progPlace).filter(pl => pl && Number.isFinite(pl.lon) && Number.isFinite(pl.lat)).map(pl => projU(pl.lon, pl.lat, lon0));
+  if (!pts.length) return union;
+  const b = bboxOf(pts), tightest = Math.min(...boxes.map(v => v[2]));
+  const w = Math.max((b.maxx - b.minx) * 1.5, (b.maxy - b.miny) * 1.9 / ASPECT, tightest);
+  if (!(w < union[2])) return union;
+  // the map header and the chapter strip cover the top of the map, so the places sit a little below the middle
+  return [(b.minx + b.maxx) / 2, (b.miny + b.maxy) / 2 - w * ASPECT * .07, w];
+}
+const progCaptionView = captionSafeViewFor;
+captionSafeViewFor = function (c) { return PROG.active && PROG.cur && c === PROG.cur.anchor.c ? PROG.cur.view.slice() : progCaptionView(c); };
+const progGoTo = goTo;
+goTo = function (i, keepPlaying) {
+  i = Math.max(0, Math.min(EVENTS.length - 1, i));
+  const g = progOf(EVENTS[i]);
+  progClear();
+  if (g && g.anchor === EVENTS[i] && (keepPlaying === true || PROG.stepped === i)) { PROG.active = true; PROG.cur = g; g.view = progView(g); }
+  else { PROG.active = false; PROG.cur = null; }
+  return progGoTo(i, keepPlaying);
+};
+const progOpenLinked = openLinkedEvent;
+openLinkedEvent = function (ev) { progClear(); PROG.active = false; PROG.cur = null; return progOpenLinked(ev); };
+const progEpilogue = epilogue;
+epilogue = function () { progClear(); PROG.active = false; PROG.cur = null; return progEpilogue(); };
+const progArriveDwell = arriveDwell;
+arriveDwell = function (reuseRoutes) {
+  if (!progHere()) { PROG.active = false; PROG.cur = null; }
+  progArriveDwell(reuseRoutes);
+  PROG.visits.push(curEvent.stopId + (progHere() ? "|programme" : "")); if (PROG.visits.length > 1400) PROG.visits.shift();
+  if (progHere() && PROG.run && !PROG.run.reduced) state.dwell.dur = Math.max(.01, PROG.run.total);
+};
+const progTravelStatus = showTravelStatus;
+showTravelStatus = function (ev) {
+  if (!(PROG.active && PROG.cur && ev === PROG.cur.anchor)) return progTravelStatus(ev);
+  travelStatus.classList.remove("is-notice");
+  travelStatus.innerHTML = `<span>Traveling to ${htmlSafe(progSpan(PROG.cur))}</span><strong>${htmlSafe(PROG.cur.p.title)}</strong>`;
+  travelStatus.hidden = false;
+};
+
+/* ---------- words: map header, date, strip, reading panel ---------- */
+const progStyle = document.createElement("style");
+progStyle.textContent = `
+#prog-strip { position: absolute; left: 0; right: 0; z-index: 7; padding: 6px 16px 7px; pointer-events: none;
+  background: color-mix(in srgb, var(--paper) 88%, transparent); border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--sans); font-size: 13px; line-height: 1.3; color: var(--ink-2); }
+#prog-strip[hidden] { display: none; }
+#prog-strip .prog-ticks { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 4px; }
+#prog-strip .prog-ticks i { width: 16px; height: 5px; border: 1px solid var(--ink-3); box-sizing: border-box; }
+#prog-strip .prog-ticks i.done { background: var(--ink-2); border-color: var(--ink-2); }
+#prog-strip .prog-ticks i.cur { background: var(--strong); border-color: var(--strong); }
+#prog-strip .prog-now { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
+.prog-mark { fill: var(--paper); stroke: var(--ink-2); vector-effect: non-scaling-stroke; stroke-width: 1.2; opacity: .75; }
+.prog-mark.done { fill: var(--ink-2); opacity: .95; }
+.prog-mark.cur { fill: var(--strong); stroke: var(--strong); opacity: 1; }
+.prog-card { margin: 10px 0 14px; }
+.prog-card h2 { font-size: 20px; line-height: 1.2; margin: 0 0 6px; }
+.prog-card .prog-span { font-family: var(--sans); font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
+.prog-card ol { margin: 10px 0 0; padding-left: 22px; }
+.prog-card li { margin: 0 0 6px; }
+.prog-card li button { font: inherit; text-align: left; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.prog-card li span { display: block; font-family: var(--sans); font-size: 12px; color: var(--ink-3); }
+.prog-anchor-card > summary { font-family: var(--sans); font-size: 13px; color: var(--ink-2); cursor: pointer; margin: 8px 0; }`;
+document.head.appendChild(progStyle);
+const progStrip = document.createElement("div");
+progStrip.id = "prog-strip"; progStrip.hidden = true; progStrip.setAttribute("aria-hidden", "true");
+progStrip.innerHTML = '<div class="prog-ticks"></div><span class="prog-now"></span>';
+caseCaption.parentNode.insertBefore(progStrip, caseCaption.nextSibling);
+const progLayer = document.createElementNS(SVGNS, "g");
+progLayer.id = "prog-layer"; progLayer.setAttribute("aria-hidden", "true");
+progLayer.innerHTML = '<g class="prog-signs"></g><g class="prog-marks"></g>';
+$("routes").parentNode.insertBefore(progLayer, $("routes").nextSibling);
+
+const progCaseCaption = updateCaseCaption;
+updateCaseCaption = function () {
+  progCaseCaption();
+  const show = progHere() && state.mode === "dwell";
+  if (show) caseCaptionTitle.textContent = PROG.cur.p.title;
+  progStrip.hidden = !show;
+  if (show) progStrip.style.top = caseCaption.getBoundingClientRect().height + "px";
+};
+const progYearHud = updateYearHud;
+updateYearHud = function () {
+  if (!(progHere() && state.mode === "dwell")) return progYearHud();
+  const span = progSpan(PROG.cur), key = "programme|" + span + "|" + PROG.cur.el.length;
+  if (yearHud.dataset.dateKey === key) return;
+  yearHud.dataset.dateKey = key;
+  yearHud.classList.remove("is-qualified-travel");
+  yearHud.classList.toggle("is-long-date", true);
+  yearHud.classList.toggle("is-extended-date", span.length > 32);
+  yearHud.innerHTML = `<span class="year-value">${htmlSafe(span)}</span><span class="year-qualification">${PROG.cur.el.length} chapters</span>`;
+};
+const progRailCard = railCard;
+railCard = function (ev) {
+  progRailCard(ev);
+  if (!(progHere() && ev === PROG.cur.anchor)) return;
+  const g = PROG.cur, controls = rail.querySelector(".rail-controls");
+  if (!controls) return;
+  const rest = document.createElement("details");
+  rest.className = "prog-anchor-card";
+  rest.innerHTML = `<summary>The stop at this position: ${htmlSafe(ev.c.name)}</summary>`;
+  while (controls.nextSibling) rest.appendChild(controls.nextSibling);
+  const card = document.createElement("section");
+  card.className = "prog-card";
+  card.innerHTML = `<h2>${htmlSafe(g.p.title)}</h2><p class="prog-span">${g.el.length} chapters · ${htmlSafe(progSpan(g))}</p><p>${htmlSafe(g.p.caption)}</p>`
+    + `<ol>${g.el.map(ch => `<li><button type="button" data-prog-go="${ch.ev.i}">${htmlSafe(ch.ev.c.name)}</button><span>${htmlSafe(ch.date || fmtEventYear(ch.ev))}</span></li>`).join("")}</ol>`;
+  rail.append(card, rest);
+  card.querySelectorAll("[data-prog-go]").forEach(b => b.onclick = () => goTo(+b.dataset.progGo));   // a direct visit: the child's own scene
+  live.textContent = `${progSpan(g)}. ${g.p.title}. ${g.el.length} chapters.`;
+};
+const progUpdateMarkers = updateMarkers;
+updateMarkers = function () { progUpdateMarkers(); if (progHere()) $("pulse").classList.remove("on"); };
+// Some cases carry their own reference overlay (Urgench, Herat and others), switched on while that case is the current
+// stop. A programme stop is not that case's stop, so the overlays stay off while a programme is shown.
+const progSourcedReference = updateSourcedReferenceLabel;
+updateSourcedReferenceLabel = function () {
+  if (!progHere()) return progSourcedReference();
+  const held = curEvent;
+  curEvent = null;
+  try { progSourcedReference(); } finally { curEvent = held; }
+};
+
+/* ---------- the programme run: one beat per child, then the closing hold ---------- */
+function progClear() {
+  if (PROG.run) { PROG.log.push({ id: PROG.run.g.p.id, direction: PROG.run.direction, children: PROG.run.order.length, seen: PROG.run.seen.slice(), reachedHold: PROG.run.idx >= PROG.run.order.length, reduced: PROG.run.reduced }); if (PROG.log.length > 40) PROG.log.shift(); }
+  PROG.run = null;
+  progLayer.querySelector(".prog-signs").replaceChildren();
+  progLayer.querySelector(".prog-marks").replaceChildren();
+  progStrip.querySelector(".prog-ticks").replaceChildren();
+  progStrip.querySelector(".prog-now").textContent = "";
+}
+// where a child's mark sits: the place its named sign is about. A frame-beat child has no place and gets no map mark.
+function progPlace(ch) {
+  const c = ch.ev.c, s = ch.sign;
+  if (s.type === "existing_place_marker") return c.targets[s.index] || null;
+  if (s.type === "existing_movement_segment") return ((c.routeSegments || [])[s.index] || {}).from || null;
+  if (s.type === "accepted_scene_event" && c.geometry) {
+    const e = c.geometry.events[s.index];
+    return (e && c.geometry.ends.find(x => x.id === (e.at || e.from || e.to))) || null;
+  }
+  return null;
+}
+const drawRoutesBeforeProgrammes = drawRoutes;
+drawRoutes = function (ev) {
+  progClear();
+  if (!(progHere() && ev === curEvent && state.mode === "dwell")) return drawRoutesBeforeProgrammes(ev);
+  drawRoutesBeforeProgrammes(null);                                         // clears the scene layers and the symbol line
+  progStart(PROG.cur);
+};
+const programmeMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function progStart(g) {
+  const order = state.direction < 0 ? g.el.slice().reverse() : g.el.slice();
+  const B = Math.min(1.5, 18 / order.length), beat = Math.max(.001, B * QA_TIME_SCALE), k = VW / camera[2];
+  const run = PROG.run = { g, anchor: g.anchor, order, B, beat, total: order.length * beat + 2 * QA_TIME_SCALE, t: 0, idx: -1, seen: [], signFn: null,
+    autoplay: !state.playing, last: null, reduced: programmeMotion.matches, direction: state.direction, marks: [], ticks: [] };
+  const marks = progLayer.querySelector(".prog-marks"), ticks = progStrip.querySelector(".prog-ticks");
+  order.forEach(ch => {
+    const place = progPlace(ch);
+    let m = null;
+    if (place && Number.isFinite(place.lon) && Number.isFinite(place.lat)) {
+      const p = projNear(place.lon, place.lat);
+      m = document.createElementNS(SVGNS, "circle");
+      m.setAttribute("cx", p[0]); m.setAttribute("cy", p[1]); m.setAttribute("r", 3.4 / k); m.setAttribute("class", "prog-mark");
+      marks.appendChild(m);
+    }
+    run.marks.push(m);
+    run.ticks.push(ticks.appendChild(document.createElement("i")));
+  });
+  if (run.reduced) { run.idx = order.length; run.seen = order.map(ch => ch.stop_id); progPaint(run); return; }   // no motion: every mark and the words at once
+  progPaint(run);
+  requestAnimationFrame(progTick);
+}
+function progPaint(run) {
+  const n = run.order.length, i = run.idx;
+  run.order.forEach((ch, j) => {
+    const cls = i >= n || j < i ? " done" : j === i ? " cur" : "";
+    if (run.marks[j]) run.marks[j].setAttribute("class", "prog-mark" + cls);
+    run.ticks[j].className = cls.trim();
+  });
+  const now = progStrip.querySelector(".prog-now");
+  if (i >= 0 && i < n) { const ch = run.order[i]; now.textContent = `${ch.ev.c.mapLabel || ch.ev.c.name} · ${ch.date || fmtEventYear(ch.ev)}`; }
+  else now.textContent = i >= n ? `${n} chapters · ${progSpan(run.g)}` : "";
+}
+function progTick(now) {
+  const run = PROG.run;
+  if (!run || run.reduced) return;
+  if (state.mode !== "dwell" || curEvent !== run.anchor) return;            // the stop was left; drawRoutes(null) clears the run
+  const dt = run.last === null ? 0 : Math.min(2, (now - run.last) / 1000) * (state.speed || 1);
+  run.last = now;
+  if (state.playing && state.dwell) { run.autoplay = false; run.t = Math.min(run.total, state.dwell.p * state.dwell.dur); }
+  else if (run.autoplay) run.t = Math.min(run.total, run.t + dt);
+  const n = run.order.length, i = Math.min(n, Math.floor(run.t / run.beat));
+  while (run.idx < i) progEnterBeat(run, run.idx + 1);                       // every child's beat is entered, even on a slow frame
+  if (run.idx < n && run.signFn) { try { run.signFn(Math.min(1, Math.max(0, (run.t - run.idx * run.beat) / run.beat))); } catch (err) { run.signFn = null; console.error("programme sign failed: " + err.message); } }
+  requestAnimationFrame(progTick);
+}
+function progEnterBeat(run, i) {
+  clearGeometryScene();
+  $("routes").innerHTML = "";
+  progLayer.querySelector(".prog-signs").replaceChildren();
+  run.idx = i; run.signFn = null;
+  if (i < run.order.length) {
+    const ch = run.order[i];
+    run.seen.push(ch.stop_id);
+    try { run.signFn = progSign(ch, run); }
+    catch (err) { PROG.flags.push({ stop_id: ch.stop_id, flag: "named sign could not be drawn: " + err.message }); run.signFn = progPulse(progPlace(ch)); }
+  }
+  progPaint(run);
+}
+// The fallback, and the sign for "existing_place_marker": locator rings close on the named place, then one opens.
+function progPulse(place) {
+  if (!place) return null;
+  const host = progLayer.querySelector(".prog-signs"), p = projNear(place.lon, place.lat), base = 4.6 / (VW / camera[2]);
+  const ring = () => { const n = geoEl("circle", { cx: p[0], cy: p[1], "stroke-width": 1.7 }, "geo-lock"); host.appendChild(n); return n; };
+  const a = ring(), b = ring(), c = ring();
+  const set = (n, q, from, to, peak) => { n.setAttribute("r", (base * (from + (to - from) * q)).toFixed(4)); n.style.opacity = q <= 0 || q >= 1 ? "0" : (peak * Math.sin(Math.PI * Math.min(1, q * 1.15))).toFixed(3); };
+  return q => { const qa = geoSeg(q, .04, .5), qb = geoSeg(q, .18, .62), qc = geoSeg(q, .55, .96); set(a, qa * qa, 9, 1.5, .95); set(b, qb * qb, 6.5, 1.5, .7); set(c, geoOut(qc), 1.5, 6, .8); };
+}
+function progSign(ch, run) {
+  const c = ch.ev.c, s = ch.sign, k = VW / camera[2];
+  if (s.type === "accepted_scene_event") {
+    const e = c.geometry.events[s.index];
+    if (!e || e.kind !== s.kind) throw new Error("scene event " + s.index + " is not the named " + s.kind);
+    // the reader's own scene builder, given this child's places and only the named event
+    const one = Object.create(c);
+    one.geometry = Object.assign({}, c.geometry, { events: [e] });
+    buildGeometryScene(Object.assign({}, ch.ev, { c: one, pi: e.period === undefined ? ch.ev.pi : e.period }));
+    const sc = geometryScene;
+    if (sc) { const f = Math.min(1, run.B * .72 / 1.5); sc.dur = Math.max(.001, run.beat * .2); sc.motions.forEach(m => { m.secs *= f; m.delay *= f; }); }
+    return null;                                                             // the scene keeps its own clock (it follows pause and speed)
+  }
+  if (s.type === "existing_movement_segment") {
+    const seg = (c.routeSegments || [])[s.index];
+    if (!seg || !seg.from || !seg.to) throw new Error("route segment " + s.index + " is missing");
+    const host = progLayer.querySelector(".prog-signs");
+    const full = document.createElementNS(SVGNS, "path");
+    full.setAttribute("d", greatCirclePath([seg.from.lon, seg.from.lat], [seg.to.lon, seg.to.lat]));
+    full.setAttribute("fill", "none"); full.setAttribute("stroke", "none");
+    host.appendChild(full);
+    const line = document.createElementNS(SVGNS, "path");
+    styleTypedRoute(line, seg.kind || s.kind || "movement", k);
+    line.setAttribute("fill", "none");
+    host.appendChild(line);
+    const len = full.getTotalLength();
+    return q => {
+      const upto = len * geoOut(geoSeg(q, .05, .8));
+      let d = "";
+      for (let j = 0; j <= 32; j++) { const pt = full.getPointAtLength(upto * j / 32); d += (j ? "L" : "M") + pt.x.toFixed(3) + " " + pt.y.toFixed(3); }
+      line.setAttribute("d", d);
+    };
+  }
+  if (s.type === "existing_place_marker") {
+    const fn = progPulse(c.targets[s.index]);
+    if (!fn) throw new Error("place marker " + s.index + " is missing");
+    return fn;
+  }
+  if (s.type === "pending_act_panel") {
+    // no act scene is installed for this chapter: the existing screen frame beat, which locates no place and shows no act
+    buildArrivalBeat(ch.ev);
+    const sc = geometryScene;
+    if (sc) { sc.dur = Math.max(.001, run.beat); sc.motions.forEach(m => { m.t = 0; m.delay = 0; m.secs = run.B * .92; }); }
+    return null;
+  }
+  throw new Error("unknown sign type " + s.type);
+}
+window.__PROG = () => ({ stops: progStops().length, active: progHere(), flags: PROG.flags.slice(), log: PROG.log.slice(),
+  run: PROG.run && { id: PROG.run.g.p.id, children: PROG.run.order.length, idx: PROG.run.idx, t: PROG.run.t, total: PROG.run.total, beat: PROG.run.beat, B: PROG.run.B,
+    seen: PROG.run.seen.slice(), order: PROG.run.order.map(ch => ch.stop_id), hold: PROG.run.idx >= PROG.run.order.length, reduced: PROG.run.reduced, direction: PROG.run.direction,
+    marks: progLayer.querySelectorAll(".prog-mark").length, marksDone: progLayer.querySelectorAll(".prog-mark.done").length, signNodes: progLayer.querySelector(".prog-signs").childNodes.length,
+    span: progSpan(PROG.run.g), title: caseCaptionTitle.textContent, date: yearHud.textContent, now: progStrip.querySelector(".prog-now").textContent, anchor: PROG.run.anchor.stopId, year: state.year },
+  layerNodes: progLayer.querySelectorAll(".prog-signs > *, .prog-marks > *").length, stripHidden: progStrip.hidden });
+window.__PROG.programmes = () => PROG_DATA.programmes.map(p => { const g = progOf(p.chapters[0].ev); const el = p.chapters.filter(ch => eventVisible(ch.ev));
+  return { id: p.id, chapters: p.chapters.map(ch => ({ stop_id: ch.stop_id, i: ch.ev.i, year: ch.ev.year, rs: ch.ev.rangeStart, re: ch.ev.rangeEnd, sign: ch.sign.type })), eligible: el.map(ch => ch.stop_id), grouped: !!g, anchor: g ? g.anchor.stopId : null, declaredAnchor: p.anchor }; });
+window.__PROG.setDateRange = range => setNativeDateRange(range);
+window.__PROG.visits = () => PROG.visits.slice();
+window.__PROG.stopIds = () => progStops().map(ev => ev.stopId);
+/* PROGRAMME_STOPS_PREVIEW_V1 end */
+
+/* Private joint review of the accepted drawings in the December reader. */
+(() => {
+  const acts = {"cases": {"modern-three-gorges-resettlement": {"kind": "flooding", "title": "The Three Gorges reservoir submerges settlements"}, "af-volta-akosombo-resettlement": {"kind": "flooding", "title": "The Akosombo reservoir submerges old Ajena"}, "north-america-crow-creek-attack-residence-question": {"kind": "killing", "title": "Attackers kill residents at Crow Creek"}, "medieval-mongol-herat-rebellion-punitive-destruction": {"kind": "fire", "title": "Eljigidei's Mongol troops burn Herat"}, "atlas-canary-la-gomera-revolt-repression": {"kind": "captivity", "title": "Pedro de Vera's forces take Gomero women and children captive"}, "modern-colombia-internal-conflict-displacement": {"kind": "departure", "title": "Paramilitaries drive Afro-Colombian families out of Cacarica in 1997"}}, "chapters": {"medieval-mongol-balkh-punitive-destruction::period:0": {"kind": "killing", "title": "Mongol troops gather and kill residents at Balkh"}, "medieval-mongol-bamiyan-retaliatory-destruction::period:0": {"kind": "killing", "title": "Mongol troops kill residents of Bamiyan"}, "medieval-mongol-herat-rebellion-punitive-destruction::period:0": {"kind": "fire", "title": "Eljigidei’s Mongol troops burn Herat"}, "medieval-mongol-urgench-destruction-and-artisan-removal::period:0": {"kind": "captivity", "title": "Mongol troops take artisans captive at Old Urgench"}}, "dates": {"gr-roman-pometia-destruction-503-495::period:0": {"existing_chapter_date": "c. 502 or 495 BCE; competing annalistic notices, with defection reported in 503", "display_span": [-502, -502], "start_qualifier": "c.", "end_qualifier": "c."}, "prospective-gr-roman-sutrium-colonial-transition-circa-383::period:0": {"existing_chapter_date": "c. 383 BCE (competing earlier colony label)", "display_span": [-383, -383], "start_qualifier": "c.", "end_qualifier": "c."}, "gr-roman-junonia-carthage-land-allotment-123-111::period:0": {"existing_chapter_date": "123/122–111 BCE; the program's start year is uncertain", "display_span": [-123, -111], "start_qualifier": "c.", "end_qualifier": null}, "gr-roman-sulla-alban-hills-veteran-occupation::period:0": {"existing_chapter_date": "after late 82 BCE; exact implementation and duration unknown", "display_span": [-82, -82], "start_qualifier": "after", "end_qualifier": "after"}, "gr-roman-sulla-arretium-82-60::period:0": {"existing_chapter_date": "After late 82 BCE; colonists attested by 63 BCE, unresolved land recorded in 60 BCE", "display_span": [-82, -82], "start_qualifier": "after", "end_qualifier": "after"}, "gr-roman-sulla-norba-destruction-82::period:0": {"existing_chapter_date": "82/81 BCE; exact year uncertain", "display_span": [-82, -82], "start_qualifier": "c.", "end_qualifier": "c."}, "prospective-gr-roman-sulla-nola-veteran-allotment-81-78-bce::period:0": {"existing_chapter_date": "c. 81–78 BCE; colony attested c. 80–70 BCE", "display_span": [-80, -80], "start_qualifier": "c.", "end_qualifier": "c."}, "prospective-gr-roman-sulla-suessula-veteran-foundation-81-78-bce::period:0": {"existing_chapter_date": "Sullan period, probably c. 82–78 BCE; exact year unknown", "display_span": [-80, -80], "start_qualifier": "c.", "end_qualifier": "c."}, "gr-roman-sulla-volaterrae-82-45::period:0": {"existing_chapter_date": "Surrender c. 79 BCE; the Sullan measure's exact year is uncertain; title remained contested through 46/45 BCE", "display_span": [-79, -45], "start_qualifier": "c.", "end_qualifier": "c."}, "medieval-mongol-samarkand-artisan-and-youth-removals::period:0": {"existing_chapter_date": "1220–c. 1223 CE", "display_span": [1220, 1223], "start_qualifier": null, "end_qualifier": "c."}, "medieval-mongol-balkh-punitive-destruction::period:0": {"existing_chapter_date": "Around 1221 (date and sequence disputed)", "display_span": [1221, 1221], "start_qualifier": "c.", "end_qualifier": "c."}, "medieval-mongol-herat-weavers-beshbaliq-return::period:0": {"existing_chapter_date": "1221–c. 1240 CE", "display_span": [1221, 1240], "start_qualifier": null, "end_qualifier": "c."}, "medieval-mongol-urgench-destruction-and-artisan-removal::period:0": {"existing_chapter_date": "1221–before 1232 CE", "display_span": [1221, 1232], "start_qualifier": null, "end_qualifier": "before"}, "early-neo-assyrian-ashurnasirpal-nipur-pasate::period:0": {"existing_chapter_date": "882/883 BCE; chronology disputed", "display_span": [-883, -882], "start_qualifier": "c.", "end_qualifier": "c."}, "early-neo-assyrian-ashurnasirpal-tumme-habhu::period:0": {"existing_chapter_date": "882/883 BCE; chronology disputed", "display_span": [-883, -882], "start_qualifier": "c.", "end_qualifier": "c."}}};
+  const INK = '#20190f', INK3 = '#8b7f68', RUST = '#a84a21', PAPER = '#fbf7ec';
+const clamp = v => Math.min(1, Math.max(0, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const ease = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;      // slow in, slow out, never past the end
+const mix = (a, b, t) => a + (b - a) * t;
+const f = n => n.toFixed(2);
+const GY = 250;                                                          // ground line
+const ground = `<path d="M30 ${GY}H570" stroke="${INK3}" stroke-width="1.5"/>`;
+
+// One plain human sign for everyone, always in ink (ETHOS-013): the one who acts is told apart by position and one arm held out,
+// never by colour, weapon or tool. Rust is only the act itself: the water's dam, the flame, the line that pens people in.
+// Convention in every scene: one figure for those who act, three for those acted upon. Figures stand for groups, not numbers.
+const STAND = 'M-11 -50h22v27h-4v23h-6v-21h-2v21h-6v-23h-4z', WALK = 'M-10 -50h20v26l5 24h-7l-6 -19l-4 19h-7l3 -24z';
+// the dead: their own lying shape, straight, head joined to the body; not the standing sign tipped over (ETHOS-013, final ruling)
+const LYING = '<path d="M-10 -6v-15h36v-5h30v26h-30v-6z"/><circle cx="62" cy="-13" r="10.5"/>';
+const S = 1.4;
+function person(x, o = {}) {
+  const arm = o.arm ? `<path d="M${9 * o.arm} -49h${22 * o.arm}v8h${-22 * o.arm}z"/>` : '';
+  return `<g transform="translate(${f(x)} ${GY}) scale(${S})" fill="${INK}" fill-opacity="${f(o.o === undefined ? 1 : o.o)}"><circle cx="0" cy="-62" r="9"/><path d="${o.walk ? WALK : STAND}"/>${arm}</g>`;
+}
+const lying = (x, d, o) => `<g transform="translate(${f(x)} ${GY}) scale(${d * S} ${S})" fill="${INK}" fill-opacity="${f(o)}">${LYING}</g>`;
+const house = (x, w = 130) => `<path transform="translate(${f(x)} ${GY})" d="M${-w / 2} 0v-64l${w / 2} -48l${w / 2} 48v64z" fill="${INK}"/>`;
+
+const SHOTS = {
+  // Water rises behind the dam and covers the house. The dam (rust) is the act. The surface is a still wave line: water, not a fill.
+  flooding(p) {
+    const t = ease(seg(p, .14, .78)), y = mix(GY, 90, t);
+    let wave = `M30 ${f(y)}`; for (let x = 30; x < 498; x += 36) wave += `q9 -7 18 0t18 0`;
+    return ground + house(250) +
+      `<path d="${wave}V${GY}H30z" fill="${PAPER}" fill-opacity=".62"/><path d="${wave}V${GY}H30z" fill="${INK}" fill-opacity=".16"/><path d="${wave}" fill="none" stroke="${INK}" stroke-width="2.2"/>` +
+      `<path d="M498 ${GY}V72h26l34 178z" fill="${RUST}"/>`;
+  },
+  // The one who acts stands at the house, arm to its wall. Two flat tongues of flame rise once from the roof and settle to one still flame,
+  // about a third of the house's height. The house stays whole and in ink (ETHOS-014): the loss is in the words.
+  fire(p) {
+    const up = ease(seg(p, .14, .5)), down = ease(seg(p, .54, .8)), second = up * (1 - down);
+    const tongue = (x, y, w, h, o) => `<path transform="translate(${x} ${y}) scale(1 ${f(h)})" d="M${-w} 0L${-w * .75} -52L${-w * .2} -34L${w * .25} -100L${w * .8} -44L${w} 0z" fill="${RUST}" fill-opacity="${f(o)}"/>`;
+    return ground + tongue(294, GY - 90, 22, .7 * second, 1) + tongue(346, GY - 90, 28, up * mix(1.3, .75, down), 1) + house(320) + person(196, { arm: 1 });
+  },
+  // The one who acts stands at the group, arm out. One slow dissolve in place: two of the three standing figures fade out as two lying
+  // shapes fade in on the same ground, heads the same way. No rotation, no travel, no fall: the result, not the blow (ETHOS-007).
+  // One still stands, on the far side. (Tried and dropped: tipping, squashing, and covering from the head down.)
+  killing(p) {
+    const t = ease(seg(p, .18, .76));
+    const down = x => person(x, { o: 1 - t }) + lying(x, 1, t);
+    return ground + person(96, { arm: 1 }) + down(214) + down(372) + person(548);
+  },
+  // The captor stands at the people, arm out; one rust line runs from the captor's hand around them, closes, and stays closed.
+  captivity(p) {
+    const t = ease(seg(p, .14, .78)), y = GY - 62, top = GY - 122, L = 46 + 60 + 200 + 120 + 200 + 60;
+    return ground + [250, 310, 370].map(x => person(x)).join('') + person(500, { arm: -1 }) +
+      `<path d="M456 ${y}H410V${top}H210V${GY - 2}H410V${y}" fill="none" stroke="${RUST}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${f(L * (1 - t))}"/>`;
+  },
+  // The one who acts stands between the three and their home, arm out; they walk away at an even pace and are held on the way.
+  departure(p) {
+    const t = ease(seg(p, .14, .78)), dx = mix(0, 150, t);
+    // the three start at their own door; the one who acts stands on the other side of the home, arm out after them
+    return ground + person(64, { arm: 1 }) + house(190, 120) + [284, 330, 376].map(x => person(x + dx, { walk: true })).join('');
+  }
+};
+
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .reader-act { margin: 8px 0; min-width: 0; }
+    .reader-act svg { display: block; width: 100%; height: auto; background: #fbf7ec; }
+    .reader-act figcaption { color: var(--ink); font-size: 14px; }
+    .reader-act button { margin-top: 4px; }
+    #rail .reader-act-scale { margin: 2px 0 0; color: var(--ink); font: 400 12px/1.35 var(--sans); }
+    #rail .reader-act { display: flex; flex-direction: column; align-items: start; }
+    #rail .reader-act figcaption { order: -1; }
+    @media (max-width: 880px) {
+      #rail .reader-act svg { max-height: 96px; }
+    }
+    #prog-strip .prog-now { white-space: normal; overflow: visible; }
+    #prog-strip .reader-act { max-width: 210px; margin: 4px 0 0; }
+    #prog-strip .reader-act figcaption { font: 600 13px/1.3 var(--sans); }
+    #prog-strip .prog-act-results { display: grid; grid-template-columns: repeat(4, minmax(0, 95px)); gap: 4px; }
+    #prog-strip .prog-act-results .reader-act { margin: 0; }
+    #prog-strip .prog-act-results figcaption { font-size: 10px; font-weight: 400; }
+  `;
+  document.head.appendChild(style);
+  const host = document.createElement("div");
+  host.className = "prog-act-inset";
+  progStrip.removeAttribute("aria-hidden");
+  progStrip.appendChild(host);
+
+  function panel(binding, progress) {
+    const figure = document.createElement("figure");
+    figure.className = "reader-act";
+    figure.dataset.act = binding.kind;
+    const svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("viewBox", "0 0 600 290");
+    svg.setAttribute("aria-hidden", "true");
+    const title = document.createElement("figcaption");
+    title.textContent = binding.title;
+    const draw = p => { svg.innerHTML = SHOTS[binding.kind](p); };
+    draw(progress);
+    figure.append(svg, title);
+    return {figure, draw};
+  }
+
+  function qualifierAt(chapters, side, year) {
+    const key = side === 0 ? "start_qualifier" : "end_qualifier";
+    const values = chapters.filter(ch => ch.display_span[side] === year)
+      .map(ch => acts.dates[ch.stop_id]?.[key] || "");
+    return values.includes("") ? "" : new Set(values).size === 1 ? values[0] : "c.";
+  }
+
+  progSpan = function(g) {
+    if (g.el.length === g.p.chapters.length) return g.p.span;
+    const lo = Math.min(...g.el.map(ch => ch.display_span[0]));
+    const hi = Math.max(...g.el.map(ch => ch.display_span[1]));
+    const start = qualifierAt(g.el, 0, lo);
+    const end = qualifierAt(g.el, 1, hi);
+    const qualify = (q, year) => (q ? q + " " : "") + year;
+    const yearWithEra = year => year >= 1000 ? fmtYear(year) + " CE" : fmtYear(year);
+    if (lo === hi) return qualify(start === end ? start : start && end ? "c." : "", yearWithEra(lo));
+    const first = (lo < 0) === (hi < 0) ? String(Math.abs(lo)) : yearWithEra(lo);
+    return qualify(start, first) + "–" + qualify(end, yearWithEra(hi));
+  };
+
+  const clearBeforeActs = progClear;
+  progClear = function () {
+    clearBeforeActs();
+    host.replaceChildren();
+  };
+
+  const paintBeforeActs = progPaint;
+  progPaint = function (run) {
+    paintBeforeActs(run);
+    if (run.idx >= run.order.length) {
+      host.className = "prog-act-results";
+      host.replaceChildren();
+      for (const ch of run.order) {
+        const binding = acts.chapters[ch.stop_id];
+        if (!binding) continue;
+        const {figure} = panel(binding, 1);
+        figure.dataset.stopId = ch.stop_id;
+        host.appendChild(figure);
+      }
+    } else if (run.idx < 0 || !acts.chapters[run.order[run.idx].stop_id]) {
+      host.replaceChildren();
+    }
+  };
+
+  const signBeforeActs = progSign;
+  progSign = function (ch, run) {
+    const binding = acts.chapters[ch.stop_id];
+    if (!binding) return signBeforeActs(ch, run);
+    const {figure, draw} = panel(binding, 0);
+    figure.dataset.stopId = ch.stop_id;
+    host.className = "prog-act-inset";
+    host.replaceChildren(figure);
+    return draw;
+  };
+
+  const actMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let updateDirectMotion;
+  actMotion.addEventListener("change", () => updateDirectMotion?.());
+
+  const railBeforeActs = railCard;
+  railCard = function (ev) {
+    updateDirectMotion = undefined;
+    railBeforeActs(ev);
+    const binding = ev && acts.cases[ev.c.id];
+    if (!binding || progHere()) return;
+    const {figure, draw} = panel(binding, actMotion.matches ? 1 : 0);
+    const scaleNote = document.createElement("p");
+    scaleNote.className = "reader-act-scale";
+    scaleNote.textContent = "Figures stand for groups, not numbers.";
+    figure.appendChild(scaleNote);
+    const playButton = document.createElement("button");
+    playButton.type = "button";
+    playButton.textContent = "Play act";
+    let frame;
+    playButton.onclick = () => {
+      if (actMotion.matches) return;
+      playButton.disabled = true;
+      const start = performance.now();
+      function step(now) {
+        if (!figure.isConnected || actMotion.matches) return;
+        const p = clamp((now - start) / 2200);
+        draw(p);
+        if (p < 1) frame = requestAnimationFrame(step);
+        else playButton.disabled = false;
+      }
+      frame = requestAnimationFrame(step);
+    };
+    updateDirectMotion = () => {
+      if (!figure.isConnected) return;
+      cancelAnimationFrame(frame);
+      playButton.disabled = false;
+      if (actMotion.matches) {
+        draw(1);
+        playButton.remove();
+      } else {
+        figure.appendChild(playButton);
+      }
+    };
+    if (!actMotion.matches) figure.appendChild(playButton);
+    rail.querySelector(".rail-controls")?.after(figure);
+  };
+})();
+
+// Keep the shared programme at rest until the viewer chooses playback.
+let programmeAtRest = null;
+
+function openProgrammeAtRest(group) {
+  progClear();
+  programmeAtRest = group;
+  PROG.active = true;
+  PROG.cur = group;
+  group.view = progView(group);
+  // The individual link wrapper clears grouping; use the native arrival.
+  progOpenLinked(group.anchor);
+}
+
+function refreshFilteredProgramme() {
+  if (!progHere()) return false;
+
+  const previous = PROG.cur;
+  const eligible = previous.p.chapters.filter(chapter => eventVisible(chapter.ev));
+  if (eligible.length === previous.el.length &&
+      eligible.every((chapter, i) => chapter === previous.el[i])) return false;
+
+  if (!eligible.length) {
+    progClear();
+    programmeAtRest = null;
+    PROG.active = false;
+    PROG.cur = null;
+    return false;
+  }
+  if (eligible.length === 1) openLinkedEvent(eligible[0].ev);
+  else openProgrammeAtRest(progOf(eligible[0].ev));
+  return true;
+}
+
+function openProgrammeFromLocation() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (!hash.has("programme") || hash.has("case")) return false;
+
+  const programme = PROG_DATA.programmes.find(group => group.id === hash.get("programme"));
+  const eligible = programme?.chapters.filter(chapter => eventVisible(chapter.ev)) ?? [];
+  if (!eligible.length) {
+    showRetiredCaseNotice({
+      statusLabel: "Programme link",
+      title: programme ? "No chapters match your filters" : "Programme unavailable",
+      message: programme ? "Change or clear the filters to open this programme."
+        : "Open the index to browse the atlas.",
+    });
+    return true;
+  }
+  if (eligible.length === 1) {
+    openLinkedEvent(eligible[0].ev);
+    return true;
+  }
+
+  openProgrammeAtRest(progOf(eligible[0].ev));
+  return true;
+}
+
+const syncSingleCaseLink = syncCaseLink;
+syncCaseLink = function (ev) {
+  if (!progHere()) return syncSingleCaseLink(ev);
+  const id = PROG.cur.p.id;
+  const url = new URL(location.href);
+  url.searchParams.delete("case");
+  url.searchParams.delete("phase");
+  url.hash = "programme=" + encodeURIComponent(id);
+  history.replaceState({atlasProgramme: id}, "", url);
+};
+
+programmeMotion.addEventListener("change", () => {
+  if (!programmeMotion.matches || !progHere()) return;
+  const run = PROG.run;
+  if (!run) {
+    if (programmeAtRest === PROG.cur) progStart(PROG.cur);
+    return;
+  }
+  run.reduced = true;
+  run.seen = run.order.map(ch => ch.stop_id);
+  progEnterBeat(run, run.order.length);
+});
+
+const startProgrammeRun = progStart;
+progStart = function (group) {
+  if (programmeAtRest !== group || programmeMotion.matches) return startProgrammeRun(group);
+  progStrip.querySelector(".prog-now").textContent = group.el.length + " chapters · " + progSpan(group);
+};
+
+const programmeRailCard = railCard;
+railCard = function (ev) {
+  programmeRailCard(ev);
+  if (!progHere()) return;
+  const copyButton = rail.querySelector("#btn-copy-link");
+  copyButton.setAttribute("aria-label", "Copy programme link");
+  copyButton.title = "Copy a paused link to this programme";
+  if (programmeAtRest !== PROG.cur) return;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "btn-play-programme";
+  button.textContent = "Play programme";
+  button.addEventListener("click", play);
+  rail.querySelector(".prog-card ol").before(button);
+};
+
+const playFromCurrentStop = play;
+play = function () {
+  const group = progHere() && programmeAtRest === PROG.cur ? programmeAtRest : null;
+  playFromCurrentStop();
+  if (!group || !state.playing) return;
+
+  programmeAtRest = null;
+  const programmeButton = rail.querySelector("#btn-play-programme");
+  if (document.activeElement === programmeButton) $("btn-play").focus();
+  programmeButton?.remove();
+  if (!programmeMotion.matches) {
+    if (PROG.run) progClear();
+    progStart(group);
+    state.dwell.dur = Math.max(.01, PROG.run.total);
+  }
+};
+
+const goToProgrammeOrCase = goTo;
+goTo = function (i, keepPlaying) {
+  programmeAtRest = null;
+  return goToProgrammeOrCase(i, keepPlaying);
+};
+
+const openIndividualCase = openLinkedEvent;
+openLinkedEvent = function (ev) {
+  programmeAtRest = null;
+  return openIndividualCase(ev);
+};
 
 /* ---------- boot ---------- */
 buildMap();
@@ -9964,8 +10689,10 @@ camera = WORLD_VIEW.slice();
 applyCamera();
 const linkedEvent = linkedEventFromLocation();
 if (locationRequestsEndstate()) epilogue();
-else if (linkedEvent) openLinkedEvent(linkedEvent);
-else if (retiredCaseNotice) showRetiredCaseNotice(retiredCaseNotice);
+else if (!openProgrammeFromLocation()) {
+  if (linkedEvent) openLinkedEvent(linkedEvent);
+  else if (retiredCaseNotice) showRetiredCaseNotice(retiredCaseNotice);
+}
 requestAnimationFrame(frame);
 
 })();

@@ -2445,6 +2445,38 @@
           "url": "https://latrian.dyndns.org/takingtheirland/data/"
         }
       ]
+    },
+    {
+      "id": "december-discovery-and-source-details",
+      "title": "Atlas tours and new source notes",
+      "occurred_at": "2026-12-11T18:46:22Z",
+      "published_at": "2026-12-11T18:46:22Z",
+      "kind": "Research",
+      "backfilled": false,
+      "links": [
+        {
+          "label": "Open the atlas",
+          "url": "https://latrian.dyndns.org/takingtheirland/"
+        },
+        {
+          "label": "See the research list",
+          "url": "https://latrian.dyndns.org/takingtheirland/discovery/known/"
+        },
+        {
+          "label": "See the data page",
+          "url": "https://latrian.dyndns.org/takingtheirland/data/"
+        },
+        {
+          "label": "Read the paper",
+          "url": "https://latrian.dyndns.org/takingtheirland/monograph/"
+        }
+      ],
+      "paragraphs": [
+        "The atlas has tours of Roman land changes, Mongol attacks and Assyrian campaigns. Six case pages have short scenes that show what happened. The figures in these scenes stand for groups. You can still open each case on its own.",
+        "The research list now has 807 notes. At Tiruppulivanam, weavers left because of tax debts. The list has a note about the weavers and a link to the source.",
+        "The data page has new details for 34 sources. These include names of book editors and dates for print editions. The atlas has 586 cases.",
+        "The paper has a link to the December archive."
+      ]
     }
   ]
 }

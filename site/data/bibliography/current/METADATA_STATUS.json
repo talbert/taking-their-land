@@ -21,21 +21,21 @@
   "metadata_status_summary": {
     "schema": "bibliography_exact_metadata_status_counts_v1",
     "source": "bibliography/current/typed_metadata.json",
-    "source_sha256": "f59aeef47a054fe845e36108d30f8ac359071a6b6964d5a5769ffe304860887a",
+    "source_sha256": "4617319c2272a027422124a64c371a23e11fa8cfb464d5f35ed0a17b121c4661",
     "record_unit": "one typed work/access record; not an occurrence, passage or person",
     "records": 1996,
     "metadata_status_counts": {
-      "metadata_identity_reconciled_locus_separate": 1797,
+      "accepted_source_identity_locus_separate": 56,
       "accepted_source_identity_no_publication_date": 9,
-      "accepted_source_identity_locus_separate": 53,
-      "deposited_metadata_identity_screened": 98,
-      "corrected_identifier_verified": 3,
-      "prior_pilot_review_preserved": 26,
       "container_identity_reconciled_chapter_link_corrected": 1,
-      "source_identity_reconciled_identifier_unresolved": 1,
-      "secondary_inventory_unresolved": 2,
+      "corrected_identifier_verified": 3,
+      "deposited_metadata_identity_screened": 88,
+      "metadata_identity_reconciled_locus_separate": 1811,
+      "prepared_source_identity_locus_bound": 3,
       "primary_identity_verified_from_frozen_source": 3,
-      "prepared_source_identity_locus_bound": 3
+      "prior_pilot_review_preserved": 19,
+      "secondary_inventory_unresolved": 2,
+      "source_identity_reconciled_identifier_unresolved": 1
     },
     "status_semantics": {
       "metadata_identity_reconciled_locus_separate": "Work identity is reconciled. Passage location remains a separate question; this status does not certify every metadata field.",

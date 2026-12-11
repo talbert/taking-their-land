@@ -3912,7 +3912,7 @@
       "author": "Tønnes Bekker-Nielsen",
       "publisher": "Aarhus Universitetsforlag",
       "publication_year": 2008,
-      "publication_date": null,
+      "publication_date": "2008-06-20",
       "language": "English",
       "work_type": "monograph",
       "place_of_publication": "Århus",
@@ -3922,7 +3922,8 @@
       "series_number": "7"
     },
     "verification_urls": [
-      "https://portal.findresearcher.sdu.dk/en/publications/urban-life-and-local-politics-in-roman-bithynia-the-small-world-o/"
+      "https://portal.findresearcher.sdu.dk/en/publications/urban-life-and-local-politics-in-roman-bithynia-the-small-world-o/",
+      "https://unipress.dk/udgivelser/u/urban-life-and-local-politics-in-roman-bithynia/"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "identity_review": {
@@ -26708,10 +26709,15 @@
     "access_urls": [
       "https://doi.org/10.1017/9781009058094.003"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
     "typed_fields": {
-      "work_type": "other",
-      "authors": [],
+      "work_type": "book-chapter",
+      "authors": [
+        {
+          "given": "Reshaad",
+          "family": "Durgahee"
+        }
+      ],
       "editors": [],
       "title": "Indentured Spaces: Fiji",
       "subtitle": [],
@@ -26743,10 +26749,20 @@
       "elocator": "",
       "doi": "10.1017/9781009058094.003",
       "edition": "1",
-      "isbn_as_deposited": []
+      "isbn_as_deposited": [],
+      "chapter_number": "3",
+      "container_subtitle": "Experiences of Indian Labour in Mauritius and Fiji, 1871–1916",
+      "online_publication_date": "2021-08-06",
+      "container_doi": "10.1017/9781009058094",
+      "container_electronic_isbn": "9781009058094",
+      "container_hardback_isbn": "9781316512265",
+      "container_hardback_publication_date_as_reported_by_publisher": "2021-12-09",
+      "print_year_as_reported_by_publisher": 2021
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781009058094.003"
+      "https://api.crossref.org/works/10.1017%2F9781009058094.003",
+      "https://www.cambridge.org/core/books/abs/indentured-archipelago/indentured-spaces-fiji/D88E029055644C2DED34390DA8AA392F",
+      "https://www.cambridge.org/core/books/the-indentured-archipelago/9D7CE4DB57562C01F76AAD5BA36C7BF8"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -27351,7 +27367,7 @@
     "access_urls": [
       "https://doi.org/10.1017/9781108611107.020"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
     "typed_fields": {
       "work_type": "book-chapter",
       "authors": [
@@ -27368,7 +27384,14 @@
           ]
         }
       ],
-      "editors": [],
+      "editors": [
+        {
+          "given": "Marcel",
+          "family": "van der Linden",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
       "title": "Socialism, Zionism, and Settler Colonialism in Israel/Palestine",
       "subtitle": [],
       "container_title": [
@@ -27393,7 +27416,7 @@
           ]
         ]
       },
-      "volume": "",
+      "volume": "2",
       "issue": "",
       "pages": "389-413",
       "elocator": "",
@@ -27412,10 +27435,13 @@
           "value": "9781108722230",
           "type": "print"
         }
-      ]
+      ],
+      "online_publication_date": "2022-11-03",
+      "print_year_as_reported_by_publisher": 2022
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781108611107.020"
+      "https://api.crossref.org/works/10.1017%2F9781108611107.020",
+      "https://www.cambridge.org/core/books/abs/cambridge-history-of-socialism/socialism-zionism-and-settler-colonialism-in-israelpalestine/845325220666E2F7BD373A1271E24060"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -27430,7 +27456,7 @@
     "access_urls": [
       "https://doi.org/10.1017/9781108655989.023"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
     "typed_fields": {
       "work_type": "book-chapter",
       "authors": [
@@ -27447,7 +27473,26 @@
           ]
         }
       ],
-      "editors": [],
+      "editors": [
+        {
+          "given": "Ben",
+          "family": "Kiernan",
+          "sequence": "first",
+          "affiliation": []
+        },
+        {
+          "given": "T. M.",
+          "family": "Lemos",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Tristan S.",
+          "family": "Taylor",
+          "sequence": "additional",
+          "affiliation": []
+        }
+      ],
       "title": "Việt Nam and the Genocide of Champa, 1470–1509",
       "subtitle": [],
       "container_title": [
@@ -27472,7 +27517,7 @@
           ]
         ]
       },
-      "volume": "",
+      "volume": "1",
       "issue": "",
       "pages": "523-546",
       "elocator": "",
@@ -27491,10 +27536,13 @@
           "value": "9781108737418",
           "type": "print"
         }
-      ]
+      ],
+      "online_publication_date": "2023-06-23",
+      "print_year_as_reported_by_publisher": 2023
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781108655989.023"
+      "https://api.crossref.org/works/10.1017%2F9781108655989.023",
+      "https://www.cambridge.org/core/books/abs/cambridge-world-history-of-genocide/viet-nam-and-the-genocide-of-champa-14701509/6E8490A4C5670883A94DAD24BF5C899A"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -27509,7 +27557,7 @@
     "access_urls": [
       "https://doi.org/10.1017/9781108655989.027"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
     "typed_fields": {
       "work_type": "book-chapter",
       "authors": [
@@ -27526,7 +27574,26 @@
           ]
         }
       ],
-      "editors": [],
+      "editors": [
+        {
+          "given": "Ben",
+          "family": "Kiernan",
+          "sequence": "first",
+          "affiliation": []
+        },
+        {
+          "given": "T. M.",
+          "family": "Lemos",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Tristan S.",
+          "family": "Taylor",
+          "sequence": "additional",
+          "affiliation": []
+        }
+      ],
       "title": "Genocidal Massacres in the Spanish Conquest of the Americas",
       "subtitle": [
         "Xaragua, Cholula and Toxcatl, 1503–1519"
@@ -27553,7 +27620,7 @@
           ]
         ]
       },
-      "volume": "",
+      "volume": "1",
       "issue": "",
       "pages": "622-647",
       "elocator": "",
@@ -27572,10 +27639,13 @@
           "value": "9781108737418",
           "type": "print"
         }
-      ]
+      ],
+      "online_publication_date": "2023-06-23",
+      "print_year_as_reported_by_publisher": 2023
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781108655989.027"
+      "https://api.crossref.org/works/10.1017%2F9781108655989.027",
+      "https://www.cambridge.org/core/books/abs/cambridge-world-history-of-genocide/genocidal-massacres-in-the-spanish-conquest-of-the-americas/50CCEA117148D40E9D3101D513DA224D"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -27676,7 +27746,7 @@
     "access_urls": [
       "https://doi.org/10.1017/9781108765480.013"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
     "typed_fields": {
       "work_type": "book-chapter",
       "authors": [
@@ -27693,7 +27763,32 @@
           ]
         }
       ],
-      "editors": [],
+      "editors": [
+        {
+          "given": "Ned",
+          "family": "Blackhawk",
+          "sequence": "first",
+          "affiliation": []
+        },
+        {
+          "given": "Ben",
+          "family": "Kiernan",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Benjamin",
+          "family": "Madley",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Rebe",
+          "family": "Taylor",
+          "sequence": "additional",
+          "affiliation": []
+        }
+      ],
       "title": "The Qing Extermination of the Zünghars",
       "subtitle": [
         "An Early Modern Genocide?"
@@ -27720,7 +27815,7 @@
           ]
         ]
       },
-      "volume": "",
+      "volume": "2",
       "issue": "",
       "pages": "292-311",
       "elocator": "",
@@ -27739,10 +27834,13 @@
           "value": "9781108720519",
           "type": "print"
         }
-      ]
+      ],
+      "online_publication_date": "2023-06-23",
+      "print_year_as_reported_by_publisher": 2023
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781108765480.013"
+      "https://api.crossref.org/works/10.1017%2F9781108765480.013",
+      "https://www.cambridge.org/core/books/abs/cambridge-world-history-of-genocide/qing-extermination-of-the-zunghars/6D038CADD0F808459451175C1CAD6DC5"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -27822,10 +27920,14 @@
           "value": "9781108793391",
           "type": "print"
         }
-      ]
+      ],
+      "online_publication_date": "2020-11-25",
+      "print_publication_date": "2020-12-17",
+      "series_as_labelled": "Elements in Comparative Political Theory"
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781108883979"
+      "https://api.crossref.org/works/10.1017%2F9781108883979",
+      "https://www.cambridge.org/core/books/settlers-in-indian-country/188B117ABC95F12253CF5A2A0E58D3B0"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -27845,8 +27947,22 @@
     "metadata_status": "deposited_metadata_identity_screened",
     "typed_fields": {
       "work_type": "book-chapter",
-      "authors": [],
-      "editors": [],
+      "authors": [
+        {
+          "given": "Arietta",
+          "family": "Papaconstantinou",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
+      "editors": [
+        {
+          "given": "Roger S.",
+          "family": "Bagnall",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
       "title": "The Persians, the Arab conquest, and another transformation of Egypt",
       "subtitle": [],
       "container_title": [
@@ -27890,10 +28006,14 @@
           "type": "print",
           "value": "9781108949002"
         }
-      ]
+      ],
+      "online_publication_date": "2021-08-19",
+      "print_year_as_reported_by_publisher": 2021
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781108953948.008"
+      "https://api.crossref.org/works/10.1017%2F9781108953948.008",
+      "https://www.cambridge.org/core/books/abs/roman-egypt/persians-the-arab-conquest-and-another-transformation-of-egypt/986CA226D2F4015505668D02DD263D02",
+      "https://assets.cambridge.org/97811088/44901/toc/9781108844901_toc.pdf#page=3"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -27910,7 +28030,14 @@
     "metadata_status": "deposited_metadata_identity_screened",
     "typed_fields": {
       "work_type": "book-chapter",
-      "authors": [],
+      "authors": [
+        {
+          "given": "Josiah",
+          "family": "Osgood",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
       "editors": [],
       "title": "The Spiral of Violence (104–80 BCE)",
       "subtitle": [],
@@ -27918,8 +28045,8 @@
         "Rome and the Making of a World State, 150 BCE–20 CE"
       ],
       "publisher_as_deposited": "Cambridge University Press",
-      "year": null,
-      "year_basis": "issued",
+      "year": 2018,
+      "year_basis": "publisher_print_year",
       "all_deposited_dates": {
         "issued": [
           [
@@ -27933,10 +28060,13 @@
       "elocator": "",
       "doi": "10.1017/9781139342698.005",
       "edition": "1",
-      "isbn_as_deposited": []
+      "isbn_as_deposited": [],
+      "online_publication_date": "2018-04-11",
+      "print_year_as_reported_by_publisher": 2018
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781139342698.005"
+      "https://api.crossref.org/works/10.1017%2F9781139342698.005",
+      "https://www.cambridge.org/core/books/rome-and-the-making-of-a-world-state-150-bce20-ce/spiral-of-violence-10480-bce/38567A53DDAAAF43D30F5AE8E7943E2F"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -28046,7 +28176,7 @@
     "access_urls": [
       "https://doi.org/10.1017/9781787442351.005"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
     "typed_fields": {
       "work_type": "book-chapter",
       "authors": [
@@ -28063,8 +28193,15 @@
           ]
         }
       ],
-      "editors": [],
-      "title": "Narratives of the ‘Nubian Awakening’: Reclaiming Egypt's\n                                        African Identity",
+      "editors": [
+        {
+          "given": "Ernest N.",
+          "family": "Emenyonu",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
+      "title": "Narratives of the ‘Nubian Awakening’: Reclaiming Egypt's African Identity",
       "subtitle": [],
       "container_title": [
         "ALT 35 Focus on Egypt"
@@ -28088,7 +28225,7 @@
           ]
         ]
       },
-      "volume": "",
+      "volume": "35",
       "issue": "",
       "pages": "39-57",
       "elocator": "",
@@ -28099,10 +28236,17 @@
           "type": "electronic",
           "value": "9781787442351"
         }
-      ]
+      ],
+      "title_as_deposited": "Narratives of the ‘Nubian Awakening’: Reclaiming Egypt's\n                                        African Identity",
+      "online_publication_date": "2019-08-24",
+      "publisher_as_reported": "Boydell & Brewer",
+      "print_year_as_reported_by_publisher": 2017,
+      "container_title_as_reported_by_publisher": "ALT 35: Focus on Egypt",
+      "series_title": "African Literature Today"
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781787442351.005"
+      "https://api.crossref.org/works/10.1017%2F9781787442351.005",
+      "https://www.cambridge.org/core/books/abs/alt-35-focus-on-egypt/narratives-of-the-nubian-awakening-reclaiming-egyptsafrican-identity/FBFD910A4FAE6C0E95094A086D6CB08E"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -28118,7 +28262,7 @@
     "access_urls": [
       "https://doi.org/10.1017/9781787444874.005"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
     "typed_fields": {
       "work_type": "book-chapter",
       "authors": [
@@ -28135,7 +28279,26 @@
           ]
         }
       ],
-      "editors": [],
+      "editors": [
+        {
+          "given": "Toyin",
+          "family": "Falola",
+          "sequence": "first",
+          "affiliation": []
+        },
+        {
+          "given": "R. Joseph",
+          "family": "Parrott",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Danielle Porter",
+          "family": "Sanchez",
+          "sequence": "additional",
+          "affiliation": []
+        }
+      ],
       "title": "An Island in the Middle of Everywhere: Bioko under Colonial Domination",
       "subtitle": [],
       "container_title": [
@@ -28171,10 +28334,15 @@
           "type": "electronic",
           "value": "9781787444874"
         }
-      ]
+      ],
+      "online_publication_date": "2019-08-31",
+      "publisher_as_reported": "Boydell & Brewer",
+      "print_year_as_reported_by_publisher": 2019,
+      "container_subtitle": "Leading Edges of Empire and Globalization"
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2F9781787444874.005"
+      "https://api.crossref.org/works/10.1017%2F9781787444874.005",
+      "https://www.cambridge.org/core/books/abs/african-islands/an-island-in-the-middle-of-everywhere-bioko-under-colonial-domination/46064AEDA0B814D5DA90B28EAF5DC801"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -28386,7 +28554,14 @@
     "metadata_status": "deposited_metadata_identity_screened",
     "typed_fields": {
       "work_type": "book-chapter",
-      "authors": [],
+      "authors": [
+        {
+          "given": "Philip",
+          "family": "Bonner",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
       "editors": [],
       "title": "The conquest by concessions 1886–1889",
       "subtitle": [],
@@ -28431,10 +28606,13 @@
           "type": "electronic",
           "value": "9780511563027"
         }
-      ]
+      ],
+      "online_publication_date": "2009-09-22",
+      "print_year_as_reported_by_publisher": 1983
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2Fcbo9780511563027.013"
+      "https://api.crossref.org/works/10.1017%2Fcbo9780511563027.013",
+      "https://www.cambridge.org/core/books/kings-commoners-and-concessionaires/conquest-by-concessions-18861889/0299CED87783933FD15A111CB7AB29E5"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -28453,7 +28631,14 @@
     "metadata_status": "deposited_metadata_identity_screened",
     "typed_fields": {
       "work_type": "book-chapter",
-      "authors": [],
+      "authors": [
+        {
+          "given": "Mélanie",
+          "family": "Jacques",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
       "editors": [],
       "title": "Case study: Israeli settlements, the Separation Wall and displacement of civilians in the Occupied Palestinian Territory",
       "subtitle": [],
@@ -28498,10 +28683,13 @@
           "value": "9781107538399",
           "type": "print"
         }
-      ]
+      ],
+      "online_publication_date": "2012-10-05",
+      "print_year_as_reported_by_publisher": 2012
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2Fcbo9780511794513.004"
+      "https://api.crossref.org/works/10.1017%2Fcbo9780511794513.004",
+      "https://www.cambridge.org/core/books/armed-conflict-and-displacement/case-study-israeli-settlements-the-separation-wall-and-displacement-of-civilians-in-the-occupied-palestinian-territory/D2A08C30A0B16E9734AB88E90F547A21"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -29795,7 +29983,7 @@
     "access_urls": [
       "https://doi.org/10.1017/S0010417514000309"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "accepted_source_identity_locus_separate",
     "typed_fields": {
       "work_type": "journal-article",
       "authors": [
@@ -29848,10 +30036,15 @@
       "elocator": "",
       "doi": "10.1017/s0010417514000309",
       "edition": "",
-      "isbn_as_deposited": []
+      "isbn_as_deposited": [],
+      "online_publication_date": "2014-07-16",
+      "journal_print_issn": "0010-4175",
+      "journal_online_issn": "1475-2999",
+      "print_year_as_reported_by_publisher": 2014
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2Fs0010417514000309"
+      "https://api.crossref.org/works/10.1017%2Fs0010417514000309",
+      "https://www.cambridge.org/core/journals/comparative-studies-in-society-and-history/article/abs/state-relational-governance-and-nomad-sedentarization-land-reform-in-inner-mongolia-19001911/BC4D4536A4DE33EB1B805455093ED4B8"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -30068,10 +30261,13 @@
       "elocator": "",
       "doi": "10.1017/s0020743823000788",
       "edition": "",
-      "isbn_as_deposited": []
+      "isbn_as_deposited": [],
+      "online_publication_date": "2023-07-17",
+      "recorded_citation_scope_note": "This DOI identifies Eyal Ginio’s journal article. The recorded bundle also names Edvin Pezo’s separate chapter, DOI 10.1007/978-3-319-44642-4_3, and the Carnegie Commission report."
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1017%2Fs0020743823000788"
+      "https://api.crossref.org/works/10.1017%2Fs0020743823000788",
+      "https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/from-cisri-mustafa-pasa-to-svilengrad-the-ethnic-homogenization-of-a-thracian-town-in-the-balkan-wars/215EC9FA51CEB3FDDDA1FDE2900EB73C"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -34578,10 +34774,17 @@
       "elocator": "",
       "doi": "10.1080/2049677x.2023.2207380",
       "edition": "",
-      "isbn_as_deposited": []
+      "isbn_as_deposited": [],
+      "online_publication_date": "2023-05-10",
+      "institutional_copy_as_catalogued": {
+        "version": "Final published version",
+        "licence": "CC BY"
+      }
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.1080%2F2049677x.2023.2207380"
+      "https://api.crossref.org/works/10.1080%2F2049677x.2023.2207380",
+      "https://www.tandfonline.com/doi/full/10.1080/2049677X.2023.2207380",
+      "https://research.ulapland.fi/en/publications/from-indigenous-private-property-to-full-dispossession-the-peculi/"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -50148,7 +50351,7 @@
     "access_urls": [
       "https://doi.org/10.13173/9783347114776_167"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "accepted_source_identity_locus_separate",
     "typed_fields": {
       "work_type": "book-chapter",
       "authors": [
@@ -50165,7 +50368,14 @@
           ]
         }
       ],
-      "editors": [],
+      "editors": [
+        {
+          "literal": "Shuichi Hasegawa"
+        },
+        {
+          "literal": "Karen Radner"
+        }
+      ],
       "title": "The conquest and reorganization of the land of Zamua / Mazamua in the Assyrian Empire",
       "subtitle": [],
       "container_title": [
@@ -50198,10 +50408,20 @@
       "elocator": "",
       "doi": "10.13173/9783347114776_167",
       "edition": "",
-      "isbn_as_deposited": []
+      "isbn_as_deposited": [],
+      "container_subtitle": "Case studies in Eastern and Western Peripheries",
+      "container_doi": "10.13173/9783347114776",
+      "container_print_isbn": "9783447114776",
+      "container_electronic_isbn": "9783447199674",
+      "series_title": "Studia Chaburensia",
+      "series_volume": "8",
+      "print_year_as_reported_by_publisher": 2020
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.13173%2F9783347114776_167"
+      "https://api.crossref.org/works/10.13173%2F9783347114776_167",
+      "https://www.harrassowitz-verlag.de/The_Reach_of_the_Assyrian_and_Babylonian_Empires/title_6624.ahtml",
+      "https://www.ag.geschichte.uni-muenchen.de/aktuelles/news/reach_publikation/index.html",
+      "https://www.harrassowitz-verlag.de/ddo/artikel/80544/978-3-447-11477-6_Free%20Open%20Access%20Download.pdf#page=181"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name."
   },
@@ -53351,7 +53571,7 @@
     "access_urls": [
       "https://doi.org/10.7135/UPO9781843317784.032"
     ],
-    "metadata_status": "deposited_metadata_identity_screened",
+    "metadata_status": "accepted_source_identity_locus_separate",
     "typed_fields": {
       "work_type": "book-chapter",
       "authors": [
@@ -53368,7 +53588,11 @@
           ]
         }
       ],
-      "editors": [],
+      "editors": [
+        {
+          "literal": "Sibaji Basu"
+        }
+      ],
       "title": "Barricaded Kashmiri Pandits Letting Go the Right to Return?",
       "subtitle": [],
       "container_title": [
@@ -53399,10 +53623,17 @@
       "elocator": "",
       "doi": "10.7135/upo9781843317784.032",
       "edition": "1",
-      "isbn_as_deposited": []
+      "isbn_as_deposited": [],
+      "container_subtitle": "Selections from Refugee Watch",
+      "container_doi": "10.7135/UPO9781843317784",
+      "container_print_isbn": "9781843317784",
+      "online_publication_date": "2012-03-05",
+      "print_year_as_reported_by_publisher": 2009
     },
     "verification_urls": [
-      "https://api.crossref.org/works/10.7135%2Fupo9781843317784.032"
+      "https://api.crossref.org/works/10.7135%2Fupo9781843317784.032",
+      "https://www.cambridge.org/core/books/abs/fleeing-people-of-south-asia/barricaded-kashmiri-pandits-letting-go-the-right-to-return/C0ACE4D186AC05D8348ECE8E253C5E12",
+      "https://www.cambridge.org/core/books/fleeing-people-of-south-asia/DC1FE01FA668F9561C24D6A684B073C0"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "case_passage_locators": [
@@ -54903,7 +55134,8 @@
       "format": "Print Book"
     },
     "verification_urls": [
-      "https://search.worldcat.org/title/Alta-and-expiring-land-leases-%3A-Fijian-farmers%27-perceptions-of-their-future-%3A-Na-ghar-ke-na-ghat-ke/oclc/277166860"
+      "https://search.worldcat.org/title/Alta-and-expiring-land-leases-%3A-Fijian-farmers%27-perceptions-of-their-future-%3A-Na-ghar-ke-na-ghat-ke/oclc/277166860",
+      "https://elearn-archive.fnu.ac.fj/pluginfile.php/107711/mod_resource/content/1/ALTA%20and%20expiring%20land%20leases.pdf#page=1"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "identity_review": {
@@ -57406,10 +57638,52 @@
     "access_urls": [
       "https://dokumen.pub/the-kingdom-of-the-hittites-2nbsped-0199281327-9780199281329.html"
     ],
-    "metadata_status": "prior_pilot_review_preserved",
-    "typed_fields": {},
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
+    "typed_fields": {
+      "work_type": "monograph",
+      "title": "The Kingdom of the Hittites",
+      "subtitle": [],
+      "publisher_as_deposited": "Oxford University Press",
+      "year": 2005,
+      "year_basis": "published-print",
+      "all_deposited_dates": {
+        "published-print": [
+          [
+            2005,
+            10,
+            27
+          ]
+        ],
+        "issued": [
+          [
+            2005,
+            10,
+            27
+          ]
+        ]
+      },
+      "authors": [
+        {
+          "given": "Trevor",
+          "family": "Bryce",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
+      "doi": "10.1093/acprof:oso/9780199281329.001.0001",
+      "isbn_as_deposited": [
+        {
+          "value": "9780199281329",
+          "type": "print"
+        }
+      ],
+      "edition": "New edition"
+    },
     "verification_urls": [
-      "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/trevor-bryce-the-kingdom-of-the-hittites-new-edition-xx-554-pp-oxford-oxford-university-press-2005-70-0-19-927908/C6B9FDD44AEF5AE3951B229293B83D0A"
+      "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/trevor-bryce-the-kingdom-of-the-hittites-new-edition-xx-554-pp-oxford-oxford-university-press-2005-70-0-19-927908/C6B9FDD44AEF5AE3951B229293B83D0A",
+      "https://academic.oup.com/book/36172",
+      "https://academic.oup.com/book/36172/chapter/314549055",
+      "https://api.crossref.org/works/10.1093/acprof:oso/9780199281329.001.0001"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "reviewed_pilot_fields": {
@@ -59459,7 +59733,7 @@
     },
     "verification_urls": [
       "https://archive.org/metadata/whenwindwasriver0000kohl",
-      "https://uwapress.uw.edu/book/9780295982557/amchitka-and-the-bomb/",
+      "https://search.worldcat.org/title/When-the-wind-was-a-river-%3A-Aleut-evacuation-in-World-War-II/oclc/32465628",
       "https://library.alaska.gov/hist/somebooks/some95.html"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
@@ -59493,10 +59767,29 @@
     "access_urls": [
       "https://revistas.ucm.es/index.php/ANQE/article/view/ANQE9191110163A"
     ],
-    "metadata_status": "prior_pilot_review_preserved",
-    "typed_fields": {},
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
+    "typed_fields": {
+      "work_type": "journal-article",
+      "authors": [
+        {
+          "given": "Delfina",
+          "family": "Serrano",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
+      "title": "Dos fetuas sobre la expulsión de mozárabes al Magreb en 1126",
+      "container_title": [
+        "Anaquel de Estudios Árabes"
+      ],
+      "year": 1991,
+      "year_basis": "issue_year",
+      "volume": "2",
+      "pages": "163-182"
+    },
     "verification_urls": [
-      "https://revistas.ucm.es/index.php/ANQE/article/view/ANQE9191110163A"
+      "https://revistas.ucm.es/index.php/ANQE/article/view/ANQE9191110163A",
+      "https://ilc.csic.es/sites/default/files/2023-02/cv_serranoruanodelfina.pdf#page=15"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "reviewed_pilot_fields": {
@@ -60645,8 +60938,28 @@
     "access_urls": [
       "https://www.erdkunde.uni-bonn.de/article/view/1921"
     ],
-    "metadata_status": "prior_pilot_review_preserved",
-    "typed_fields": {},
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
+    "typed_fields": {
+      "work_type": "journal-article",
+      "authors": [
+        {
+          "given": "Herbert",
+          "family": "Popp",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
+      "title": "Entkolonialisierung und Agrarreform in Marokko. Das Beispiel des Gharb",
+      "container_title": [
+        "ERDKUNDE"
+      ],
+      "year": 1980,
+      "year_basis": "issue_year",
+      "volume": "34",
+      "issue": "4",
+      "pages": "257-269",
+      "doi": "10.3112/erdkunde.1980.04.02"
+    },
     "verification_urls": [
       "https://www.erdkunde.uni-bonn.de/article/view/1921"
     ],
@@ -74262,11 +74575,20 @@
         "pages": 306,
         "format": "paperback",
         "scope": "Publisher-listed paperback only; not an assertion of the edition consulted historically or the extent/date of the 1988 series listing."
+      },
+      "catalog_ebook": {
+        "isbn_13": "9780824843090",
+        "doi": "10.1515/9780824843090",
+        "publication_month": "2022-05",
+        "format": "ebook",
+        "scope": "Digital edition only. The platform and registry report different days in May 2022."
       }
     },
     "verification_urls": [
       "https://uhpress.hawaii.edu/title/nanyo-the-rise-and-fall-of-the-japanese-in-micronesia-1885-1945/?attribute_pa_format=paperback",
-      "https://uhpress.hawaii.edu/pacific-islands-monograph-series/"
+      "https://uhpress.hawaii.edu/pacific-islands-monograph-series/",
+      "https://www.degruyterbrill.com/document/doi/10.1515/9780824843090/html",
+      "https://api.crossref.org/works/10.1515/9780824843090"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "identity_review": {
@@ -80677,10 +80999,33 @@
     "access_urls": [
       "https://www.cambridge.org/core/journals/international-and-comparative-law-quarterly/article/prohibition-on-forced-displacement-the-right-to-leave-nonrefoulement-and-the-right-to-return-four-sides-of-the-same-coin/F647D9330B0723ED1D7958C8E3C2C670"
     ],
-    "metadata_status": "prior_pilot_review_preserved",
-    "typed_fields": {},
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
+    "typed_fields": {
+      "work_type": "journal-article",
+      "authors": [
+        {
+          "given": "Reuven (Ruvi)",
+          "family": "Ziegler",
+          "sequence": "first",
+          "affiliation": []
+        }
+      ],
+      "title": "The Prohibition on Forced Displacement, the Right to Leave, Non-Refoulement and the Right to Return: Four Sides of the Same Coin?",
+      "container_title": [
+        "International and Comparative Law Quarterly"
+      ],
+      "publisher_as_deposited": "Cambridge University Press",
+      "year": 2026,
+      "year_basis": "issue_year",
+      "volume": "75",
+      "issue": "1",
+      "pages": "65-94",
+      "doi": "10.1017/s0020589326101432",
+      "online_publication_date": "2026-03-10"
+    },
     "verification_urls": [
-      "https://doi.org/10.1017/S0020589326101432"
+      "https://doi.org/10.1017/S0020589326101432",
+      "https://www.cambridge.org/core/journals/international-and-comparative-law-quarterly/article/prohibition-on-forced-displacement-the-right-to-leave-nonrefoulement-and-the-right-to-return-four-sides-of-the-same-coin/F647D9330B0723ED1D7958C8E3C2C670"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "reviewed_pilot_fields": {
@@ -80783,11 +81128,47 @@
       "publication_year": 2020,
       "first_online": "2019-10-19",
       "doi": "10.1007/978-3-030-15927-6_8",
-      "work_type": "book_chapter"
+      "work_type": "book_chapter",
+      "container_doi": "10.1007/978-3-030-15927-6",
+      "container_electronic_isbn": "978-3-030-15927-6",
+      "container_subtitle": "South Siberian Agro-steppe as Pioneering Region for Sustainable Land Use",
+      "editors": [
+        {
+          "given": "Manfred",
+          "family": "Frühauf",
+          "sequence": "first",
+          "affiliation": []
+        },
+        {
+          "given": "Georg",
+          "family": "Guggenberger",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Tobias",
+          "family": "Meinel",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Insa",
+          "family": "Theesfeld",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Sebastian",
+          "family": "Lentz",
+          "sequence": "additional",
+          "affiliation": []
+        }
+      ]
     },
     "verification_urls": [
       "https://link.springer.com/chapter/10.1007/978-3-030-15927-6_8",
-      "https://api.crossref.org/works/10.1007/978-3-030-15927-6_8"
+      "https://api.crossref.org/works/10.1007/978-3-030-15927-6_8",
+      "https://link.springer.com/book/10.1007/978-3-030-15927-6"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "identity_review": {
@@ -80916,10 +81297,58 @@
     "access_urls": [
       "https://press.umich.edu/Books/S/Swallows-and-Settlers2"
     ],
-    "metadata_status": "prior_pilot_review_preserved",
-    "typed_fields": {},
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
+    "typed_fields": {
+      "work_type": "monograph",
+      "title": "Swallows and Settlers",
+      "subtitle": [
+        "The Great Migration from North China to Manchuria"
+      ],
+      "publisher_as_deposited": "U OF M CENTER FOR CHINESE STUDIES",
+      "year": 2000,
+      "year_basis": "published-print",
+      "all_deposited_dates": {
+        "published-print": [
+          [
+            2000
+          ]
+        ],
+        "issued": [
+          [
+            2000
+          ]
+        ]
+      },
+      "authors": [
+        {
+          "given": "Thomas",
+          "family": "Gottschang",
+          "sequence": "first",
+          "affiliation": []
+        },
+        {
+          "given": "Diana",
+          "family": "Lary",
+          "sequence": "additional",
+          "affiliation": []
+        }
+      ],
+      "doi": "10.3998/mpub.22808",
+      "isbn_as_deposited": [
+        {
+          "value": "9780892641345",
+          "type": "print"
+        },
+        {
+          "value": "9780472901753",
+          "type": "electronic"
+        }
+      ]
+    },
     "verification_urls": [
-      "https://press.umich.edu/Books/S/Swallows-and-Settlers2"
+      "https://press.umich.edu/Books/S/Swallows-and-Settlers2",
+      "https://www.fulcrum.org/concern/monographs/6m311r289",
+      "https://api.crossref.org/works/10.3998/mpub.22808"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "reviewed_pilot_fields": {
@@ -84579,7 +85008,8 @@
       "language": "English"
     },
     "verification_urls": [
-      "https://digital.library.adelaide.edu.au/server/api/pid/find?id=2440%2F48479"
+      "https://digital.library.adelaide.edu.au/server/api/pid/find?id=2440%2F48479",
+      "https://digital.library.adelaide.edu.au/items/f328aa67-6e72-4dba-b4b0-8d02586774a6"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "identity_review": {
@@ -85502,7 +85932,9 @@
       "volume": "12",
       "issue": "1",
       "pages": "67–83",
-      "doi": "10.2307/971758"
+      "doi": "10.2307/971758",
+      "publication_date": "2001-03",
+      "online_publication_date": "2017-01-20"
     },
     "verification_urls": [
       "https://www.cambridge.org/core/journals/latin-american-antiquity/article/cerro-baul-a-wari-center-on-the-tiwanaku-frontier/D634EF60C24B304E81D55785AB79F0A1",
@@ -86082,10 +86514,56 @@
     "access_urls": [
       "https://academic.oup.com/edited-volume/61673/chapter-abstract/548549122"
     ],
-    "metadata_status": "prior_pilot_review_preserved",
-    "typed_fields": {},
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
+    "typed_fields": {
+      "work_type": "reference-entry",
+      "authors": [
+        {
+          "given": "Edward Togo",
+          "family": "Salmon",
+          "sequence": "first",
+          "affiliation": []
+        },
+        {
+          "given": "T W",
+          "family": "Potter",
+          "sequence": "additional",
+          "affiliation": []
+        }
+      ],
+      "title": "Aquileia",
+      "container_title": [
+        "Oxford Classical Dictionary"
+      ],
+      "publisher_as_deposited": "Oxford University Press",
+      "year": 2015,
+      "year_basis": "publisher_online_year",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "10.1093/acrefore/9780199381135.013.635",
+      "online_publication_date": "2015-12-22",
+      "all_deposited_dates": {
+        "published-print": [
+          [
+            2015,
+            12,
+            22
+          ]
+        ],
+        "issued": [
+          [
+            2015,
+            12,
+            22
+          ]
+        ]
+      }
+    },
     "verification_urls": [
-      "https://doi.org/10.1093/acrefore/9780199381135.013.635"
+      "https://doi.org/10.1093/acrefore/9780199381135.013.635",
+      "https://academic.oup.com/edited-volume/61673/chapter-abstract/548549122",
+      "https://api.crossref.org/works/10.1093/acrefore/9780199381135.013.635"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "reviewed_pilot_fields": {
@@ -88113,10 +88591,73 @@
     "access_urls": [
       "https://www.cambridge.org/core/journals/papers-of-the-british-school-at-rome/article/abs/excavations-at-fregellae-19781984/5EF0D83A1C5DD9129573F7BFCCD46BF0"
     ],
-    "metadata_status": "prior_pilot_review_preserved",
-    "typed_fields": {},
+    "metadata_status": "metadata_identity_reconciled_locus_separate",
+    "typed_fields": {
+      "work_type": "journal-article",
+      "authors": [
+        {
+          "given": "Michael H.",
+          "family": "Crawford",
+          "sequence": "first",
+          "affiliation": []
+        },
+        {
+          "given": "Lawrence",
+          "family": "Keppie",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "John",
+          "family": "Patterson",
+          "sequence": "additional",
+          "affiliation": []
+        },
+        {
+          "given": "Michael L.",
+          "family": "Vercnocke",
+          "sequence": "additional",
+          "affiliation": []
+        }
+      ],
+      "title": "Excavations at Fregellae, 1978–1984",
+      "container_title": [
+        "Papers of the British School at Rome"
+      ],
+      "publisher_as_deposited": "Cambridge University Press",
+      "year": 1986,
+      "year_basis": "issue_year",
+      "volume": "54",
+      "issue": "",
+      "pages": "40-68",
+      "doi": "10.1017/s0068246200008849",
+      "online_publication_date": "2013-08-09",
+      "all_deposited_dates": {
+        "published-print": [
+          [
+            1986,
+            11
+          ]
+        ],
+        "published-online": [
+          [
+            2013,
+            8,
+            9
+          ]
+        ],
+        "issued": [
+          [
+            1986,
+            11
+          ]
+        ]
+      }
+    },
     "verification_urls": [
-      "https://doi.org/10.1017/S0068246200008849"
+      "https://doi.org/10.1017/S0068246200008849",
+      "https://www.cambridge.org/core/journals/papers-of-the-british-school-at-rome/article/abs/excavations-at-fregellae-19781984/5EF0D83A1C5DD9129573F7BFCCD46BF0",
+      "https://api.crossref.org/works/10.1017/S0068246200008849"
     ],
     "passage_rule": "Occurrence titles and source locators are retained separately. No edition, translator or passage is inferred from a host name.",
     "reviewed_pilot_fields": {
@@ -115755,10 +116296,32 @@
     "typed_fields": {
       "creator": "Reniel Rodríguez Ramos, Miguel Rodríguez López and William J. Pestle",
       "title": "Revision of the cultural chronology of precolonial Puerto Rico: A Bayesian approach",
-      "publication_date": "2023"
+      "publication_date": "2023",
+      "work_type": "journal_article",
+      "authors": [
+        {
+          "given": "Reniel",
+          "family": "Rodríguez Ramos"
+        },
+        {
+          "given": "Miguel",
+          "family": "Rodríguez López"
+        },
+        {
+          "given": "William J.",
+          "family": "Pestle"
+        }
+      ],
+      "journal_title": "PLOS ONE",
+      "volume": "18",
+      "issue": "2",
+      "article_number": "e0282052",
+      "doi": "10.1371/journal.pone.0282052",
+      "online_publication_date": "2023-02-22"
     },
     "verification_urls": [
-      "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0282052#pone-0282052-g018"
+      "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0282052#pone-0282052-g018",
+      "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0282052"
     ],
     "passage_rule": "Article pp. 21–24, especially p. 22, item 1, and fig. 18. Puerto Rican dates overlap for the Coroso tradition and the two early Saladoid styles.",
     "case_passage_locators": [
@@ -115782,10 +116345,29 @@
     "typed_fields": {
       "title": "The dynamics of technology, function and style: a study of Early Ceramic Age pottery from the Caribbean",
       "creator": "C. L. Hofman and L. Jacobs",
-      "publication_date": "2000/2001"
+      "publication_date": "2000/2001",
+      "work_type": "journal_article",
+      "authors": [
+        {
+          "literal": "C. L. Hofman"
+        },
+        {
+          "literal": "L. Jacobs"
+        }
+      ],
+      "journal_title": "Newsletter of the Department of Pottery Technology (Leiden University)",
+      "volume": "18/19",
+      "pages": "7–43",
+      "issn": "0168-7913",
+      "issue_date_as_printed": "2000/2001",
+      "publisher_as_supplied": "Department of Pottery Technology, Leiden University"
     },
     "verification_urls": [
-      "https://www.sidestone.nl/openaccess/157417531819.pdf#page=12"
+      "https://www.sidestone.nl/openaccess/157417531819.pdf#page=12",
+      "https://www.sidestone.com/books/leiden-journal-of-pottery-studies-vol-18-19",
+      "https://www.sidestone.com/openaccess/157417531819.pdf#page=2",
+      "https://www.sidestone.com/openaccess/157417531819.pdf#page=8",
+      "https://www.sidestone.com/openaccess/157417531819.pdf#page=44"
     ],
     "passage_rule": "Printed pp. 7 and 11, Morel case study, fig. 2. The 1990s excavations at Morel on eastern Grande-Terre yielded both early pottery styles. Their layers could not be separated clearly.",
     "case_passage_locators": [
@@ -115809,10 +116391,56 @@
     "typed_fields": {
       "title": "Reevaluating human colonization of the Caribbean using chronometric hygiene and Bayesian modeling",
       "creator": "Matthew F. Napolitano and colleagues",
-      "publication_date": "2019"
+      "publication_date": "2019",
+      "work_type": "journal_article",
+      "authors": [
+        {
+          "given": "Matthew F.",
+          "family": "Napolitano"
+        },
+        {
+          "given": "Robert J.",
+          "family": "DiNapoli"
+        },
+        {
+          "given": "Jessica H.",
+          "family": "Stone"
+        },
+        {
+          "given": "Maureece J.",
+          "family": "Levin"
+        },
+        {
+          "given": "Nicholas P.",
+          "family": "Jew"
+        },
+        {
+          "given": "Brian G.",
+          "family": "Lane"
+        },
+        {
+          "given": "John T.",
+          "family": "O’Connor"
+        },
+        {
+          "given": "Scott M.",
+          "family": "Fitzpatrick"
+        }
+      ],
+      "journal_title": "Science Advances",
+      "volume": "5",
+      "issue": "12",
+      "article_number": "eaar7806",
+      "doi": "10.1126/sciadv.aar7806",
+      "online_publication_date": "2019-12-18",
+      "issue_date": "2019-12",
+      "crossref_published_date_as_deposited": "2019-12-06",
+      "journal_online_issn": "2375-2548"
     },
     "verification_urls": [
-      "https://doi.org/10.1126/sciadv.aar7806"
+      "https://doi.org/10.1126/sciadv.aar7806",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6957329/",
+      "https://api.crossref.org/works/10.1126/sciadv.aar7806"
     ],
     "passage_rule": "Introduction, competing colonization models and fig. 1; Discussion, regional island order. Earliest accepted occupation dates often favor earlier landfall in the northern Antilles. The modeled starts include periods before Saladoid pottery and are not a log of Saladoid voyages.",
     "case_passage_locators": [

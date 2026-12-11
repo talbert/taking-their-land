@@ -60,7 +60,7 @@ over historical facts or material that does not receive copyright protection.
 Craig Talbert. 2026. *Taking their land: A chronological atlas of settlement
 and displacement*. Cite the atlas build or statistical release identifier
 shown with the material and the access date.
-[Project](https://latrian.dyndns.org/takingtheirland/).
+[Project](https://takingtheirland.org/).
 
 Archived site snapshots: [DOI 10.5281/zenodo.23410511](https://doi.org/10.5281/zenodo.23410511).
 The [GitHub repository](https://github.com/talbert/taking-their-land) has the

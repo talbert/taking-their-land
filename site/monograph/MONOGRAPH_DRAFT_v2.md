@@ -4,7 +4,7 @@
 
 **Craig Talbert**
 
-**Working paper v2.19 — 15 September 2026. Not peer reviewed.**
+**Working paper v2.20 — 7 December 2026. Unreviewed manuscript.**
 This edition retains the argument organized around the completed statistical
 release `second_pass_v7_676` and updates the companion atlas and bibliography
 counts. It does not introduce a new statistical fit. The earlier
@@ -13,10 +13,12 @@ available, including the superseded claims, corrections and dated diagnostics.
 
 **Research snapshot.** The release contains 676 active modeled events, 672
 reviewed family assignments and four family evidence holds. The companion atlas
-snapshot contains 438 authored cases and 448 playback stops. The remaining 238 events
-comprise 176 ordinary authoring candidates, 58 separate authoring holds and four
-family holds. A modeled event is not automatically ready for public authoring.
-The publication banner identifies this edition's build and whether it is an unpublished preparation.
+build 20261207a, published on 7 December 2026, contains 586 authored cases and
+600 playback stops. It includes 570 events from the statistical release and
+16 separately tracked atlas cases. Of the other 106 events in the statistical
+release, 42 are in the known ordinary authoring queue, 60 are on authoring
+hold and four are on family evidence hold. The publication banner identifies
+the build displayed with this manuscript.
 
 **AI disclosure.** AI research agents carried out substantial source research,
 coding, analysis, verification, writing and implementation under the author's
@@ -32,8 +34,10 @@ Structured research data are separately CC BY 4.0 and original software MIT.
 See the [reuse guidance and exceptions](../reuse/).
 
 **Citation and archive.** Craig Talbert. 2026. *The Shape of Taking*.
-Working paper v2.19. Cite this version, the site build and the date you used it.
-Archived site snapshots: [DOI 10.5281/zenodo.23410511](https://doi.org/10.5281/zenodo.23410511).
+Working paper v2.20. Cite this version, the site build and the date you used it.
+Companion atlas build 20261207a: [version DOI 10.5281/zenodo.24961600](https://doi.org/10.5281/zenodo.24961600).
+That archive contains working paper v2.19.
+All archived site snapshots: [concept DOI 10.5281/zenodo.23410511](https://doi.org/10.5281/zenodo.23410511).
 Current public snapshot: [github.com/talbert/taking-their-land](https://github.com/talbert/taking-their-land).
 Later site updates do not change an archived version.
 
@@ -201,12 +205,12 @@ proving worldwide saturation.
 
 The bibliography follows the same distinction between evidence and counting.
 The August inventory's 854 URL records and 851 reviewed work groups remain a
-dated snapshot. The September inventory declares the current release source
-arrays, published-case source joins, held/inactive evidence and source-note
-inputs separately. It resolves the source references for all 438 authored
-cases. The current bibliography records 1,452 distinct access URLs across
-1,434 conservative work or access records and 6,052 source occurrences, not
-1,434 verified distinct publications. Original inventory files remain separately
+dated snapshot. The September inventory distinguishes the release source
+arrays, published-case source references, held and inactive evidence, and
+source notes. The December build resolves source references for 586 authored
+cases. Its bibliography records 2,137 distinct access URLs, 1,996 work or
+access records, and 6,890 source occurrences. These counts include access
+records whose publication identities remain unresolved. Original inventory files remain separately
 dated snapshots; the current bibliography and its update ledger record later uses
 and accepted metadata updates. The original duplicate
 decisions and work IDs are preserved; passages, editions and access URLs are
@@ -477,7 +481,8 @@ make those distinctions inspectable.
 
 ### 5.3 The atlas is an editorial sample
 
-The 438 authored cases are a subset of the modeled register. Historical
+The December atlas includes 570 of the 676 events in the statistical release.
+An additional 16 cases appear in the atlas outside that frozen release. Historical
 selection diagnostics found that the earlier 222-case atlas emphasized
 settler implantation, legal machinery and durability while underrepresenting
 conflict displacement and state demographic engineering. Those comparisons

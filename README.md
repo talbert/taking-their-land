@@ -15,7 +15,7 @@ It does not include the private research repository or its history.
 - `site/reuse/`: component licensing and third-party notices.
 - `EXPORT_MANIFEST.json`: the exact snapshot identifiers and per-file checksums.
 
-This export is atlas build **20261207a** (586 cases, 600 playback stops) and
+This export is atlas build **20261211qd** (586 cases, 600 dated case stops) and
 statistical release **second_pass_v7_676** (676 active statistical events).
 Those are different products and counts: the atlas keeps adding reviewed cases
 between statistical releases, and later atlas corrections do not silently
